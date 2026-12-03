@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-18",
+  "last_updated": "2026-12-03",
   "events": [
     {
       "id": "WAB-2026-03-25-Germantown",
@@ -355,7 +355,7 @@
     },
     {
       "id": "WAB-2026-12-03-Germantown",
-      "status": "confirmed",
+      "status": "past",
       "date_iso": "2026-12-03",
       "day_of_week": "Thursday",
       "date_display": "December 3, 2026",
