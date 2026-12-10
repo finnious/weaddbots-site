@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+---
+<Base
+  title="Get Memphis AI Meetup Updates | WeAddBots"
+  description="Join the WeAddBots email list. Weekly Memphis AI Meetup details and practical AI tips. Free. No spam."
+  path="/newsletter"
+>
+  <section class="mx-auto grid max-w-6xl items-start gap-10 px-4 py-14 md:grid-cols-2">
+    <div>
+      <p class="section-label">Newsletter</p>
+      <h1 class="mt-2 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">Stay in the loop</h1>
+      <p class="mt-4 text-lg">Get weekly <a href="/events/memphis-ai-meetup">Memphis AI Meetup</a> details: the date, the time, and the venue. Plus a practical note for the business.</p>
+      <div class="mt-6">
+        <NewsletterForm id="newsletter-page-form" />
+      </div>
+      <p class="mt-4 text-sm text-gray-600">Free. No spam. Unsubscribe anytime.</p>
+      <div class="mt-8 space-y-3 text-gray-600">
+        <p>You get the week's meetup details: where, when, and what we are comparing.</p>
+        <p>You get a practical AI note you can use this week.</p>
+        <p>You get a short recap if you missed one.</p>
+        <p>No pitch. No upsell. Useful notes only.</p>
+      </div>
+    </div>
+    <figure class="rounded-lg border border-gray-200 bg-white p-6 text-center">
+      <img src="/img/weaddbots_newsletter_QR.jpg" alt="QR code to join the WeAddBots email list" width="320" height="320" class="mx-auto h-64 w-64 object-contain" />
+      <figcaption class="mt-3 text-sm text-gray-600">Scan to join the email list.</figcaption>
+    </figure>
+  </section>
+</Base>

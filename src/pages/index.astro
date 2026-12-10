@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaPair from '../components/CtaPair.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { allFaqs } from '../data/faq.mjs';
+import { updateBySlug } from '../data/updates.mjs';
+
+const homeFaqs = [
+  'What does AI automation actually look like for a small business?',
+  'How long does it take to see results?',
+  'Is the Memphis AI Meetup really free?',
+].map((q) => allFaqs.find((item) => item.q === q));
+
+const cards = [
+  updateBySlug('dedicated-ai-agent-laptop'),
+  updateBySlug('content-audit-case-study'),
+  updateBySlug('inventory-intelligence-case-study'),
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': 'https://www.weaddbots.com/#organization',
+      name: 'WeAddBots',
+      url: 'https://www.weaddbots.com',
+      image: 'https://www.weaddbots.com/img/og-image.png',
+      description: 'The systems layer between the tools you already pay for and the people who keep your business running.',
+      telephone: '+1-901-676-7697',
+      areaServed: { '@type': 'City', name: 'Memphis' },
+      address: { '@type': 'PostalAddress', addressLocality: 'Memphis', addressRegion: 'TN', addressCountry: 'US' },
+      founder: { '@id': 'https://www.weaddbots.com/about#scott-finney' },
+      parentOrganization: { '@type': 'Organization', name: 'Creating Value LLC', url: 'https://www.creatingvaluellc.com' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: homeFaqs.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a.join(' ') },
+      })),
+    },
+  ],
+};
+---
+<Base
+  title="WeAddBots | AI Automation for Memphis Businesses"
+  description="The systems layer between the tools you already pay for and the people who keep your business running. Book a free 20-minute discovery."
+  path="/"
+  jsonLd={jsonLd}
+>
+  <section class="bg-gradient-to-b from-teal-50 to-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 md:py-24">
+      <p class="section-label">WeAddBots</p>
+      <h1 class="mt-3 max-w-4xl text-[2rem] leading-[1.15] md:text-[2.75rem]">
+        The systems layer between the tools you already pay for and the people who keep your business running.
+      </h1>
+      <p class="mt-5 max-w-2xl text-xl text-gray-600">The right information at the right time to the right person.</p>
+      <div class="mt-8">
+        <CtaPair />
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-14">
+    <p>Most AI pitches want to rip out the stack you already pay for. That is a bad trade when the team and the business already move.</p>
+    <p class="mt-4">I put AI between the people who run the business and the tools they already use. I look for the five-hour Tuesday job buried in information you already own.</p>
+    <p class="mt-4">You tell me the rules in plain English. We lock them in. Small win. Then we decide if there is a next one.</p>
+    <p class="mt-4">WeAddBots works with established Memphis businesses: service companies, retail shops, professional firms, and others that already generate activity and are drowning in repetitive work.</p>
+    <p class="mt-4">Here's the thing. You do not need a six-month transformation. You need the biggest friction named, and a lightweight layer on what already works. First wins show up in a week or two, not months.</p>
+  </section>
+
+  <section class="bg-gray-50">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <p class="section-label">What the layer looks like</p>
+      <h2 class="mt-2 text-[1.5rem] leading-[1.25] md:text-[2rem]">Three places the friction usually hides</h2>
+      <div class="mt-8 grid gap-5 md:grid-cols-3">
+        <article class="rounded-lg border border-gray-200 bg-white p-6">
+          <h3 class="text-xl">Lead response</h3>
+          <p class="mt-3 text-gray-600">Inquiries land at 2am, on weekends, and in the middle of the busy hour.</p>
+          <p class="mt-3 text-gray-600">A response workflow can reply within 60 seconds, ask the qualifying questions, and route the person who should see it.</p>
+        </article>
+        <article class="rounded-lg border border-gray-200 bg-white p-6">
+          <h3 class="text-xl">Repetitive tasks</h3>
+          <p class="mt-3 text-gray-600">The Monday spreadsheet. The invoice follow-up. The copy-paste between three tools.</p>
+          <p class="mt-3 text-gray-600">One client went from 2.5 hours of inventory work to 4 minutes.</p>
+        </article>
+        <article class="rounded-lg border border-gray-200 bg-white p-6">
+          <h3 class="text-xl">Tools that do not talk</h3>
+          <p class="mt-3 text-gray-600">The CRM, Google Workspace, accounting, and the calendar are often fine on their own.</p>
+          <p class="mt-3 text-gray-600">The gap is the handoff. We connect them. A rip-and-replace is rarely the first step.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16">
+    <p class="section-label">Why Memphis businesses call</p>
+    <h2 class="mt-2 text-[1.5rem] md:text-[2rem]">Practical, not hype</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-2">
+      <article class="rounded-lg border border-navy-100 bg-navy-50 p-6">
+        <h3 class="text-xl">Local</h3>
+        <p class="mt-3">We are in Memphis. We host a weekly AI meetup for operators already using AI.</p>
+      </article>
+      <article class="rounded-lg border border-navy-100 bg-navy-50 p-6">
+        <h3 class="text-xl">Plain English</h3>
+        <p class="mt-3">We will tell you what AI can do for the business today. We will also tell you what it cannot.</p>
+      </article>
+      <article class="rounded-lg border border-navy-100 bg-navy-50 p-6">
+        <h3 class="text-xl">Keep what works</h3>
+        <p class="mt-3">Your CRM, your spreadsheets, and your email stay. We make the handoffs smarter.</p>
+      </article>
+      <article class="rounded-lg border border-navy-100 bg-navy-50 p-6">
+        <h3 class="text-xl">First wins</h3>
+        <p class="mt-3">A working automation in a week or two, not a months-long plan.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="bg-teal-50">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <p class="section-label">Community</p>
+      <h2 class="mt-2 max-w-3xl text-[1.5rem] md:text-[2rem]">Built on real Memphis relationships</h2>
+      <p class="mt-4 max-w-3xl">WeAddBots is founded and run by <a href="/about">Scott Finney</a>.</p>
+      <ul class="mt-6 grid gap-3 text-ink sm:grid-cols-2">
+        <li class="rounded-lg bg-white px-4 py-3">Weekly Memphis AI Meetup host</li>
+        <li class="rounded-lg bg-white px-4 py-3">5-year AI Bot Summit attendee</li>
+        <li class="rounded-lg bg-white px-4 py-3">Multi-year GiveCamp Memphis volunteer</li>
+        <li class="rounded-lg bg-white px-4 py-3">10+ years in software engineering</li>
+      </ul>
+      <blockquote class="mt-8 max-w-3xl border-l-4 border-teal pl-4 text-gray-600">
+        <p>"Scott used his technical expertise to lead multiple junior and mid-level developers through a complete overhaul of a WordPress site's architecture. Along with his technical skills, Scott maintained a can-do attitude and focus on project success."</p>
+        <footer class="mt-2 text-sm">GiveCamp Memphis collaborator, via LinkedIn</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-16">
+    <p class="section-label">Updates</p>
+    <h2 class="mt-2 text-[1.5rem] md:text-[2rem]">Latest from WeAddBots</h2>
+    <div class="mt-8 grid gap-5 md:grid-cols-3">
+      {cards.map((post) => (
+        <a href={`/updates/${post.slug}`} class="overflow-hidden rounded-lg border border-gray-200 no-underline hover:border-teal-700">
+          <img src={post.image} alt="" width="640" height="360" class="h-40 w-full object-cover" />
+          <div class="p-5">
+            <h3 class="text-lg text-ink">{post.title}</h3>
+            <p class="mt-2 text-sm text-gray-600">{post.excerpt}</p>
+            <p class="mt-3 text-sm text-gray-500">{post.dateDisplay}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="mt-6"><a href="/updates">See all updates</a></p>
+  </section>
+
+  <section class="bg-gray-50">
+    <div class="mx-auto max-w-3xl px-4 py-16">
+      <p class="section-label">Common questions</p>
+      <h2 class="mt-2 text-[1.5rem] md:text-[2rem]">Straight answers</h2>
+      <div class="mt-6 space-y-3">
+        {homeFaqs.map((item) => (
+          <details class="rounded-lg border border-gray-200 bg-white p-4">
+            <summary class="cursor-pointer font-heading text-lg font-bold">{item.q}</summary>
+            <div class="mt-3 space-y-3 text-gray-600">
+              {item.a.map((paragraph) => <p>{paragraph}</p>)}
+            </div>
+          </details>
+        ))}
+      </div>
+      <p class="mt-6"><a href="/faq">Read the full FAQ</a></p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-xl px-4 py-16">
+    <p class="section-label">Stay in the loop</p>
+    <h2 class="mt-2 text-[1.5rem] md:text-[2rem]">Get weekly meetup details and AI tips</h2>
+    <p class="mt-3 text-gray-600">Dates, times, and the venue. Plus a practical note you can use this week. Free. No spam.</p>
+    <div class="mt-6">
+      <NewsletterForm id="hp-newsletter-form" />
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-br from-navy to-navy-600 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-16">
+      <h2 class="text-[1.5rem] text-white md:text-[2rem]">Ready to name the friction?</h2>
+      <p class="mt-3 max-w-2xl text-white/90">Book a free 20-minute discovery call. Or come to the next Memphis AI Meetup. If it isn't a fit, we'll tell you.</p>
+      <div class="mt-6">
+        <CtaPair onDark={true} primaryLabel="Book 20 Minutes" />
+      </div>
+    </div>
+  </section>
+</Base>

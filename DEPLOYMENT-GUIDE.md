@@ -1,4 +1,10 @@
-# WeAddBots.com — Deployment & Launch Guide
+# Historical Pages deploy notes
+
+This file describes the old static HTML site. It is not the deploy path for the test rebuild.
+
+The test rebuild on `rebuild/grok-test` is an Astro site served by the Worker named `weaddbots-grok`. Read `REBUILD-README.md`. Do not connect this branch to the live weaddbots.com Pages project. Do not merge it to `main`.
+
+# WeAddBots.com deployment notes (old site)
 
 *Generated: February 2, 2026*
 *For: WeAddBots / Creating Value LLC*

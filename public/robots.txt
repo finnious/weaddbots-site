@@ -1,0 +1,6 @@
+# Preview build of the WeAddBots test rebuild. Do not index.
+User-agent: *
+Disallow: /
+
+# Production crawler rules (AI crawlers allowed) are in robots.production.txt.
+# This file is what the preview serves.

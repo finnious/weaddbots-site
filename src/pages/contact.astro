@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaPair from '../components/CtaPair.astro';
+
+const faqs = [
+  {
+    q: 'What is the free 20-minute discovery call?',
+    a: 'A free 20-minute conversation about your business, the tools you already pay for, and where work gets stuck. We look at whether a systems layer would help get the right information to the right person at the right time. No pitch. If it is not a fit, we say so.',
+  },
+  {
+    q: 'What happens after I submit the form?',
+    a: 'Every submission is reviewed personally. You get a response with initial observations. The discovery calendar is on this page if you would rather skip the form.',
+  },
+  {
+    q: 'How much does it cost to work with WeAddBots?',
+    a: 'The 20-minute discovery call is free. Paid work is scoped privately after we understand the friction. It is usually a focused sprint, not a retainer.',
+  },
+  {
+    q: 'Do I need technical skills?',
+    a: 'No. We handle the technical side. The automations sit on tools you already use, so the daily workflow gets simpler.',
+  },
+  {
+    q: 'Is WeAddBots only for Memphis businesses?',
+    a: 'The meetup is in the Memphis area. The automation work can be done remotely for US-based businesses. We are based in Memphis, TN.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+---
+<Base
+  title="Contact WeAddBots | Free 20-Minute Discovery Call"
+  description="Book a free 20-minute discovery call or send a message. We look at the tools you already pay for and where work gets stuck."
+  path="/contact"
+  jsonLd={jsonLd}
+>
+  <section class="bg-gradient-to-b from-teal-50 to-white">
+    <div class="mx-auto max-w-3xl px-4 py-14">
+      <p class="section-label">Discovery</p>
+      <h1 class="mt-2 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">Book a free 20-minute discovery</h1>
+      <p class="mt-4 text-lg text-gray-600">The fastest way to find out if there is a fit is a 20-minute conversation.</p>
+      <p class="mt-3 text-gray-600">No sales sequence. A real look at whether the right information is getting to the right person at the right time, between the tools you already pay for and the people who run the business.</p>
+    </div>
+  </section>
+
+  <section id="book-a-call" class="mx-auto max-w-4xl px-4 py-8">
+    <h2 class="text-[1.5rem] md:text-[2rem]">Grab a time</h2>
+    <p class="mt-2 text-gray-600">The calendar below is the same appointment schedule used for the discovery call.</p>
+    <div class="mt-4 overflow-hidden rounded-lg border border-gray-200 bg-white">
+      <iframe
+        src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3SY4Rx9d8x2YGMPYEyPyzq-ygS2Vnf5Vwtr7-GiUUP0bVEiQtFsaZBnVtNGIMuxL1aPmhgGn_a?gv=true"
+        style="border: 0"
+        width="100%"
+        height="700"
+        title="Book a free 20-minute discovery call"
+      ></iframe>
+    </div>
+  </section>
+
+  <section class="bg-gray-50">
+    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-2">
+      <div>
+        <h2 class="text-[1.5rem]">What the 20 minutes are for</h2>
+        <p class="mt-4">Here's the thing. Most owners know AI could help, and they do not know where to start.</p>
+        <p class="mt-3">You tell us about the repetitive tasks, the bottlenecks, and what falls through the cracks. We look at the tools you already pay for. If it isn't a fit, we'll tell you.</p>
+        <h3 class="mt-8 text-xl">After you reach out</h3>
+        <p class="mt-3">1. You name the friction, or you book the 20 minutes and skip the form.</p>
+        <p class="mt-3">2. We review it personally and reply with an honest first read.</p>
+        <p class="mt-3">3. The call is the conversation. Paid work is scoped privately after, if there is a fit.</p>
+        <p class="mt-6 text-gray-600">The discovery call is free. Paid work is usually a focused sprint, not a retainer.</p>
+        <p class="mt-3 text-gray-600">This is for owners with a named pain: repetitive tasks, missed follow-ups, slow responses, or manual chaos.</p>
+        <p class="mt-3 text-gray-600">We serve US-based businesses from Memphis. The meetup is local. The automation work can be remote.</p>
+        <p class="mt-3 text-gray-600">You do not replace your tools. Google Workspace, the CRM, and email stay.</p>
+      </div>
+      <div class="rounded-lg border border-gray-200 bg-white p-6">
+        <h2 class="text-xl">Send a message</h2>
+        <p class="mt-2 text-sm text-gray-600">Or skip this and use the calendar above.</p>
+        <p id="contact-success" class="form-success mt-4" hidden>Message received. We'll review it and reply. Watch your inbox.</p>
+        <form id="contact-form" class="mt-4 space-y-4" novalidate>
+          <div class="grid gap-4 sm:grid-cols-2">
+            <div class="field">
+              <label for="first_name">First Name <span class="req">*</span></label>
+              <input id="first_name" name="first_name" required autocomplete="given-name" />
+            </div>
+            <div class="field">
+              <label for="last_name">Last Name</label>
+              <input id="last_name" name="last_name" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input id="email" name="email" type="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="phone">Phone <span class="font-normal text-gray-600">(optional)</span></label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" />
+          </div>
+          <div class="field">
+            <label for="company_name">Business Name <span class="font-normal text-gray-600">(optional)</span></label>
+            <input id="company_name" name="company_name" autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="inquiry-type">What can we help with?</label>
+            <select id="inquiry-type" name="inquiry_type">
+              <option value="Free AI Assessment">Free 20-Minute Discovery</option>
+              <option value="Discovery Call">Discovery Call</option>
+              <option value="General Question">General Question</option>
+              <option value="Meetup Info">Meetup Info</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Tell us about your situation <span class="font-normal text-gray-600">(optional but helpful)</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="What tasks eat up your time? What falls through the cracks? What would you automate first if you could?"></textarea>
+          </div>
+          <p data-error class="form-error" hidden></p>
+          <button type="submit" class="btn btn-primary w-full">Send Message</button>
+          <p class="text-center text-sm text-gray-600">No spam. No sales sequences. Just a real reply.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl px-4 py-14">
+    <h2 class="text-[1.5rem]">Common questions</h2>
+    <div class="mt-4 space-y-3">
+      {faqs.map((item) => (
+        <details class="rounded-lg border border-gray-200 p-4">
+          <summary class="cursor-pointer font-heading font-bold">{item.q}</summary>
+          <p class="mt-3 text-gray-600">{item.a}</p>
+        </details>
+      ))}
+    </div>
+    <p class="mt-8 text-gray-600">Prefer to meet in person first? The meetup is coffee and conversation. <a href="/events/memphis-ai-meetup">See the next date</a>.</p>
+    <p class="mt-4"><a href="https://www.linkedin.com/in/scottfinney/" rel="noopener">Scott Finney on LinkedIn</a></p>
+    <p class="mt-2 text-gray-600">US-based businesses, based in Memphis, TN. <a href="tel:+19016767697">(901) 676-7697</a></p>
+  </section>
+
+  <section class="bg-gradient-to-br from-navy to-navy-600 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-[1.5rem] text-white md:text-[2rem]">Not sure where to start?</h2>
+      <p class="mt-3 max-w-2xl">That is what the 20 minutes are for. Or come to a meetup first.</p>
+      <div class="mt-6">
+        <CtaPair onDark={true} primaryHref="#book-a-call" primaryLabel="Book 20 Minutes" />
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bindContact } from '../scripts/forms.js';
+  bindContact();
+</script>

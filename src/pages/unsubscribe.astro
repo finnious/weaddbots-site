@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Unsubscribe | WeAddBots"
+  description="Unsubscribe from Memphis AI Meetup emails."
+  path="/unsubscribe"
+  showBanner={false}
+>
+  <section class="mx-auto flex min-h-[50vh] max-w-xl flex-col justify-center px-4 py-16 text-center">
+    <div id="unsub-confirm">
+      <h1 class="text-[1.75rem] md:text-[2.25rem]">Sorry to see you go</h1>
+      <p class="mt-4 text-lg text-gray-600">You'll be removed from Memphis AI Meetup emails. We won't send more event announcements or reminders.</p>
+      <p class="mt-3 text-gray-600">You can come back any time. RSVP to a future meetup or join the newsletter again.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button id="unsub-btn" type="button" class="btn btn-primary">Unsubscribe Me</button>
+        <a href="/" class="btn btn-secondary">Never Mind, Take Me Home</a>
+      </div>
+    </div>
+    <div id="unsub-success" hidden>
+      <h1 class="text-[1.75rem] md:text-[2.25rem]">You're unsubscribed</h1>
+      <p class="mt-4 text-gray-600">Done. No more meetup emails from us.</p>
+      <p class="mt-3 text-gray-600">If you change your mind, sign up again at <a href="/newsletter">weaddbots.com/newsletter</a> or RSVP to a future meetup.</p>
+      <p class="mt-6"><a href="/" class="btn btn-primary">Back to WeAddBots</a></p>
+    </div>
+    <div id="unsub-error" hidden>
+      <h1 class="text-[1.75rem] md:text-[2.25rem]">Something went wrong</h1>
+      <p class="mt-4 text-gray-600">We couldn't process your unsubscribe. The link needs an email address, or the request failed. Try again, or email us.</p>
+      <div class="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+        <button type="button" class="btn btn-primary" onclick="document.getElementById('unsub-btn')?.click()">Try Again</button>
+        <a href="mailto:scott@mg.creatingvaluellc.com?subject=Unsubscribe%20Request" class="btn btn-secondary">Email Us Instead</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bindUnsubscribe } from '../scripts/forms.js';
+  bindUnsubscribe();
+</script>

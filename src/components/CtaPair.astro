@@ -1,0 +1,20 @@
+---
+interface Props {
+  onDark?: boolean;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+const {
+  onDark = false,
+  primaryHref = '/contact',
+  primaryLabel = 'Book a free 20-minute discovery',
+  secondaryHref = '/events/memphis-ai-meetup',
+  secondaryLabel = 'RSVP for the meetup',
+} = Astro.props;
+---
+<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+  <a href={primaryHref} class="btn btn-primary">{primaryLabel}</a>
+  <a href={secondaryHref} class:list={['btn', onDark ? 'btn-on-dark' : 'btn-secondary']}>{secondaryLabel}</a>
+</div>

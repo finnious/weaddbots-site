@@ -1,0 +1,31 @@
+# WeAddBots.com robots.txt
+# AI crawlers explicitly allowed.
+# Use this file only when a build is meant for the public site.
+# The test preview serves robots.txt, which disallows all crawlers.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.weaddbots.com/sitemap.xml
+LLMsTxt: https://www.weaddbots.com/llms.txt
