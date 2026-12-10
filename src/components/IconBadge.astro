@@ -1,0 +1,6 @@
+---
+import Icon from './Icon.astro';
+interface Props { name: Parameters<typeof Icon>[0]['name'] }
+const { name } = Astro.props;
+---
+<span class="inline-flex h-11 w-11 items-center justify-center rounded-md bg-teal-50 text-teal-700"><Icon name={name} /></span>

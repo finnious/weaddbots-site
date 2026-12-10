@@ -1,0 +1,37 @@
+---
+// GA4 (G-WCKLX73V4P) and Clicky (101500449), loaded after page load exactly like the live site.
+// GA4 also sends phone_click and email_click on tel:/mailto: links.
+import { GA4_ID, CLICKY_ID } from '../lib/site';
+---
+<script is:inline define:vars={{ GA4_ID, CLICKY_ID }}>
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag('js', new Date());
+  window.gtag('config', GA4_ID);
+
+  window.addEventListener('load', function () {
+    var loadGa = function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+      document.head.appendChild(s);
+    };
+    if ('requestIdleCallback' in window) { requestIdleCallback(loadGa, { timeout: 2000 }); } else { setTimeout(loadGa, 200); }
+
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a || !a.href) return;
+      if (a.href.indexOf('tel:') === 0) { window.gtag('event', 'phone_click', { link_url: a.href }); }
+      else if (a.href.indexOf('mailto:') === 0) { window.gtag('event', 'email_click', { link_url: a.href }); }
+    }, { passive: true });
+
+    setTimeout(function () {
+      var cs = document.createElement('script');
+      cs.async = true;
+      cs.src = '//static.getclicky.com/js';
+      cs.onload = function () { try { clicky.init(CLICKY_ID); } catch (e) {} };
+      document.body.appendChild(cs);
+    }, 100);
+  });
+</script>
+<noscript><p><img alt="" width="1" height="1" src={`//in.getclicky.com/${CLICKY_ID}ns.gif`} /></p></noscript>

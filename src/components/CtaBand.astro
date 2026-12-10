@@ -1,0 +1,13 @@
+---
+// Dark CTA band (navy to navy-600). Primary stays teal with ink text; secondary is a white outline.
+import CtaPair from './CtaPair.astro';
+interface Props { title: string; text?: string }
+const { title, text } = Astro.props;
+---
+<section class="on-dark bg-gradient-to-br from-navy to-navy-600 text-white">
+  <div class="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6 md:py-20">
+    <h2 class="text-white">{title}</h2>
+    {text && <p class="mx-auto mt-4 max-w-xl text-lg text-white/90">{text}</p>}
+    <CtaPair onDark align="center" class="mt-8" />
+  </div>
+</section>

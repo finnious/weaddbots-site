@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import Icon from '../components/Icon.astro';
+import { breadcrumbs } from '../lib/schema';
+
+const perks = [
+  { icon: 'calendar', text: 'Weekly meetup details: where, when and what we are covering.' },
+  { icon: 'bulb', text: 'Practical AI tips you can use in your business this week.' },
+  { icon: 'chat', text: 'Recaps from past meetups if you missed one.' },
+  { icon: 'check', text: 'No pitch and no upsell. Just useful stuff.' },
+] as const;
+---
+<BaseLayout
+  title="Newsletter | Memphis AI Meetup Details and AI Tips | WeAddBots"
+  description="Get weekly Memphis AI Meetup details plus practical AI tips for Memphis operators. Free. Unsubscribe anytime."
+  path="/newsletter"
+  schema={[breadcrumbs([{ name: 'Newsletter', path: '/newsletter' }])]}
+>
+  <PageHero label="Newsletter" title="Stay in the loop" subtitle='Weekly <a href="/events/memphis-ai-meetup">Memphis AI Meetup</a> details, plus practical AI tips for operators.' />
+  <Section width="wide">
+    <div class="grid gap-12 md:grid-cols-[1fr_1fr] md:items-start">
+      <div class="card border-2 border-teal p-6 md:p-8">
+        <h2 class="text-2xl">Join the list</h2>
+        <div class="mt-5"><NewsletterForm id="newsletter" /></div>
+      </div>
+      <div>
+        <h2 class="text-2xl">What you'll get</h2>
+        <ul class="mt-5 space-y-4">
+          {perks.map((p) => (
+            <li class="flex items-start gap-3 text-lg text-gray-700"><span class="mt-0.5 text-teal-700"><Icon name={p.icon} /></span>{p.text}</li>
+          ))}
+        </ul>
+        <div class="mt-10 text-center md:text-left">
+          <p class="text-gray-600">Scan to join the email list</p>
+          <img src="/img/weaddbots_newsletter_QR.jpg" alt="QR code that opens the WeAddBots newsletter signup" width="280" height="280" loading="lazy" class="mx-auto mt-3 w-56 rounded-md border border-gray-200 md:mx-0" />
+        </div>
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

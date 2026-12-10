@@ -1,0 +1,23 @@
+---
+// Next-meetup banner. Logistics only: day, date, area, RSVP link. No discovery CTA (Scott, Dec 9).
+// Flip routine: data comes from meetup-events.json at build time. Stable hooks:
+//   [data-meetup="banner"] (with data-next-id), [data-meetup="banner-text"]
+import { upcomingMeetups, nextMeetup } from '../lib/meetups';
+const next = nextMeetup();
+const line = (m: { dayShort: string; monthShort: string; dayNum: number; area: string }) =>
+  `${m.dayShort}, ${m.monthShort} ${m.dayNum}. ${m.area}. RSVP free.`;
+const upcoming = upcomingMeetups().map((m) => ({ date: m.date_iso, text: line(m) }));
+---
+<div class="bg-navy text-white" data-meetup="banner" data-next-id={next?.id ?? ''} data-upcoming={JSON.stringify(upcoming)}>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1 px-4 py-2.5 text-center text-[0.95rem]">
+    <p data-meetup="banner-text">
+      <strong class="font-semibold text-amber">Next Memphis AI Meetup:</strong>
+      {' '}<span data-slot>{next ? line(next) : 'Next date coming soon.'}</span>
+    </p>
+    <a href="/events/memphis-ai-meetup" class="font-semibold text-white underline underline-offset-4 hover:text-teal-100">RSVP Free<span aria-hidden="true"> &rarr;</span></a>
+  </div>
+</div>
+<script>
+  import { refreshBanner } from '../scripts/meetup-guard';
+  refreshBanner();
+</script>

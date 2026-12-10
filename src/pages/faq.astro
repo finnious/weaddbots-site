@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { breadcrumbs, faqPage } from '../lib/schema';
+
+const basics = [
+  { q: 'What is AI automation for small businesses?', a: 'AI automation uses AI tools to handle repetitive business tasks. Think lead replies, routing inquiries, processing data, connecting tools and building reports. For small businesses, it usually means lightweight automations on top of tools like Google Workspace, a CRM and accounting software. No custom software or IT department is required.' },
+  { q: 'What does it look like day to day?', a: "It usually starts with one friction point. That might be slow lead replies, a repetitive data entry task, or two tools that don't talk to each other. We build lightweight automations that run in the background with tools like Zapier, GoHighLevel and Google Workspace. Most businesses see a first automation working within a week or two." },
+  { q: 'How do I know if my business is ready?', a: "Your business already has steady activity. You're buried in repetitive tasks, missed follow-ups or slow lead replies. You know what's eating your time. That's the starting point." },
+  { q: 'What industries does WeAddBots work with?', a: 'Established small and mid-sized businesses: retail, service companies, professional firms, restaurants, healthcare practices and more. If a process runs the same way every time, there is likely an automation in it.' },
+  { q: 'Do I need technical skills?', a: 'No. We build the automations for you. Once set up, most run in the background. Your team gets training and documentation so they understand what is happening and how to adjust it.' },
+  { q: 'Do I need to replace my current tools?', a: "Not usually, and that's by design. We layer automations on top of what you already use: Google Workspace, QuickBooks, a CRM, or spreadsheets. A rip-and-replace is never our first recommendation." },
+  { q: 'Can AI automation work with my existing CRM?', a: 'Yes. We work with GoHighLevel, Salesforce, HubSpot and other common CRMs. The platforms we use (Zapier, Google Apps Script, webhooks) connect to thousands of apps. If your tool has an integration or an API, it can almost certainly be connected.' },
+];
+
+const working = [
+  { q: 'How much does AI automation consulting cost?', a: 'We start with a <a href="/contact">free 20-minute discovery call</a> to find your biggest friction points. We scope paid work privately after we understand the friction. It is usually a focused sprint, not a retainer.' },
+  { q: 'What is the free 20-minute discovery call?', a: "Most owners know AI could help, but they don't know where to start. Twenty minutes is built to answer that. You tell us about your daily operations. We look at the tools you already pay for and whether a systems layer would help. If it isn't a fit, we'll tell you. <a href=\"/contact\">Book a call</a>." },
+  { q: 'What happens after I fill out the contact form?', a: '<a href="/about">Scott Finney</a> reviews every submission personally. You get a reply with first observations and honest feedback on where AI could help. If it makes sense, we set up a free 20-minute discovery call.' },
+  { q: 'How long does it take to see results?', a: 'Simple lead response automations can be live in a day. Most clients see a first working automation within the first week. Multi-step workflows usually take two to four weeks.' },
+  { q: 'What tools does WeAddBots use?', a: 'The core stack is Zapier, GoHighLevel, Google Apps Script and webhooks. For language work we use ChatGPT and Claude. Everything sits on top of the tools you already use. There are no proprietary platforms that lock you in.' },
+  { q: "What's the difference between WeAddBots and hiring a developer?", a: 'A developer builds custom software from scratch, which can be slow and hard to maintain. We use existing no-code and low-code platforms to connect your tools. You get faster results and systems you can understand without writing code. Custom development is a bridge to cross later, if ever.' },
+  { q: 'Is WeAddBots only for Memphis businesses?', a: "We serve US-based businesses. We're based in Memphis, TN, and the meetup is in the Memphis area. The automation work is done remotely and works anywhere in the US." },
+];
+
+const meetup = [
+  { q: 'Is the Memphis AI Meetup really free?', a: 'Yes, always. No pitch, no slides, no selling. It is a peer group for Memphis operators already using AI. <a href="/events/memphis-ai-meetup">See the next meetup</a>.' },
+  { q: 'What happens at the meetup?', a: "It's 30 minutes over coffee. Coffee and conversation, not a tech event. People share what they used AI for this week, what worked and where they got stuck. You leave with things you can use that week." },
+  { q: 'Where and when is the meetup held?', a: 'Every date, time and place is listed on the <a href="/events/memphis-ai-meetup">meetup page</a>. <a href="/newsletter">Join the email list</a> to get each week’s details.' },
+];
+
+const all = [...basics, ...working, ...meetup];
+---
+<BaseLayout
+  title="FAQ | AI Automation and the Memphis AI Meetup | WeAddBots"
+  description="Straight answers about AI automation for Memphis businesses, the free 20-minute discovery call, and the free weekly Memphis AI Meetup."
+  path="/faq"
+  schema={[breadcrumbs([{ name: 'FAQ', path: '/faq' }]), faqPage(all)]}
+>
+  <PageHero label="FAQ" title="Frequently asked questions" subtitle="Straight answers about AI automation, how we work, and the Memphis AI Meetup. In plain English." />
+
+  <Section width="narrow">
+    <p class="text-lg text-gray-700"><strong class="text-ink">WeAddBots helps established Memphis businesses remove daily friction with simple AI automations.</strong> We do it without ripping out existing systems. These are the questions we hear most at meetups and on discovery calls. If yours isn't here, <a href="/contact">reach out</a>.</p>
+  </Section>
+
+  <Section tone="gray" width="narrow">
+    <p class="section-label">AI automation basics</p>
+    <h2>Understanding AI automation</h2>
+    <div class="mt-8"><Faq items={basics} /></div>
+  </Section>
+
+  <Section width="narrow">
+    <p class="section-label">Working with us</p>
+    <h2>Services and process</h2>
+    <div class="mt-8"><Faq items={working} /></div>
+  </Section>
+
+  <Section tone="gray" width="narrow">
+    <p class="section-label">Memphis AI Meetup</p>
+    <h2>About the meetup</h2>
+    <div class="mt-8"><Faq items={meetup} /></div>
+  </Section>
+
+  <CtaBand title="Still have questions?" text="Book a free 20-minute discovery call. Or come to the next meetup and ask in person." />
+</BaseLayout>

@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import CtaBand from '../components/CtaBand.astro';
+import IconBadge from '../components/IconBadge.astro';
+import { breadcrumbs } from '../lib/schema';
+
+const steps = [
+  { title: 'Free 20-minute discovery', body: 'A conversation about your business, the tools you already pay for, and the friction that costs you the most. You leave with clarity on where a systems layer could help, even if you never hire us. <a href="/contact">Book 20 minutes</a>.' },
+  { title: 'Map the first win', body: 'We pick the simplest automation that solves the biggest problem. Paid work is scoped privately, after we understand the friction.' },
+  { title: 'Build and test', body: 'We build it, test it with real data and walk your team through it. Most first automations are live within a week or two. Multi-step workflows usually take two to four weeks.' },
+  { title: 'Decide on the next one', body: 'Once the first automation is running, we look for the next friction point. There is no retainer. We only keep working together when results warrant it.' },
+];
+
+const tools = ['Zapier', 'Make', 'Gumloop', 'GoHighLevel', 'Salesforce', 'Google Workspace', 'Google Calendar', 'Canva', 'Read.ai', 'Webhooks'];
+---
+<BaseLayout
+  title="Services | AI Automation for Memphis Businesses | WeAddBots"
+  description="Lead response automation, task automation and smart workflows built on the tools you already pay for. Start with a free 20-minute discovery call."
+  path="/services"
+  schema={[breadcrumbs([{ name: 'Services', path: '/services' }])]}
+>
+  <PageHero
+    label="Services"
+    title="The systems layer, built on the tools you already pay for"
+    subtitle="We find the automations that matter. Then we build the simplest version that solves the problem."
+  />
+
+  <Section width="narrow">
+    <p class="text-lg text-gray-700"><strong class="text-ink">WeAddBots builds AI automations for established Memphis businesses.</strong> We find the repetitive tasks and slow handoffs costing you the most time. Then we build lightweight automations that fix them. Everything layers on top of your existing tools.</p>
+  </Section>
+
+  <Section tone="gray" width="narrow" id="lead-response">
+    <IconBadge name="bolt" />
+    <h2 class="mt-4">How can AI help my business respond to leads faster?</h2>
+    <div class="mt-4 space-y-4 text-lg text-gray-700">
+      <p><strong class="text-ink">A lead response automation engages every inquiry within 60 seconds, around the clock.</strong> It reads the message, sends a personal reply, asks qualifying questions, and routes the lead to the right person.</p>
+      <p>The result is fewer missed opportunities. Your team gets to close instead of triaging inboxes.</p>
+    </div>
+  </Section>
+
+  <Section width="narrow" id="task-automation">
+    <IconBadge name="gear" />
+    <h2 class="mt-4">What repetitive tasks can AI automate?</h2>
+    <div class="mt-4 space-y-4 text-lg text-gray-700">
+      <p><strong class="text-ink">Almost any task you do the same way more than twice a week.</strong> Data entry, invoice follow-ups, reports and copying between tools are common starting points.</p>
+      <p>Most owners don't see how much time these tasks take until someone maps them out. One client spent 2.5 hours every week pulling inventory data from one system, reformatting it and entering it in another. The automation does the same job in 4 minutes.</p>
+      <p>That's not a moonshot AI project. It's a practical automation built on tools you probably already use.</p>
+    </div>
+    <div class="mt-6 rounded-md border-l-4 border-teal bg-teal-50 p-5 text-gray-700">
+      <strong class="text-ink">Common tasks we automate:</strong> appointment reminders, invoice follow-ups, reports from several data sources, CRM and spreadsheet syncing, customer feedback collection, onboarding checklists and recurring emails.
+    </div>
+  </Section>
+
+  <Section tone="gray" width="narrow" id="smart-workflows">
+    <IconBadge name="link" />
+    <h2 class="mt-4">How do I connect my tools without replacing them?</h2>
+    <div class="mt-4 space-y-4 text-lg text-gray-700">
+      <p><strong class="text-ink">A smart workflow connects the tools you already use so information moves on its own.</strong> No more manual transfers or duplicate entry.</p>
+      <p>Most businesses already have good tools. The problem is they don't talk to each other. A web lead has to be typed into the CRM by hand. A paid invoice doesn't update the spreadsheet until someone remembers.</p>
+      <p>Each gap is a workflow waiting to happen. We add a layer that handles the handoffs. Nothing gets replaced.</p>
+    </div>
+  </Section>
+
+  <Section width="wide" id="process">
+    <p class="section-label">Process</p>
+    <h2>How it works</h2>
+    <p class="mt-3 max-w-2xl text-lg text-gray-600">From "I think AI could help" to a working automation. No 40-page proposals.</p>
+    <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {steps.map((s, i) => (
+        <li class="card">
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy font-display font-bold text-white">{i + 1}</span>
+          <h3 class="mt-4 text-xl">{s.title}</h3>
+          <p class="mt-2 text-gray-700" set:html={s.body} />
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section tone="navy-tint" width="narrow">
+    <h2>What we don't do</h2>
+    <div class="mt-6 space-y-4 text-lg text-gray-700">
+      <p><strong class="text-ink">We don't sell software.</strong> We build on platforms you already use. If we disappear tomorrow, your automations keep running.</p>
+      <p><strong class="text-ink">We don't do months-long digital transformations.</strong> We deliver practical wins in a week or two, then build from there.</p>
+      <p><strong class="text-ink">We don't overpromise.</strong> AI is powerful, but it's not magic. Garbage in, garbage out still applies.</p>
+      <p><strong class="text-ink">We don't take every project.</strong> If it isn't a fit, we'll tell you. We'll point you somewhere better if we can.</p>
+    </div>
+  </Section>
+
+  <Section width="wide">
+    <div class="text-center">
+      <p class="section-label">Our toolkit</p>
+      <h2>Tools we build with</h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg text-gray-600">No proprietary black boxes. Proven platforms you can manage and own.</p>
+    </div>
+    <ul class="mx-auto mt-8 flex max-w-4xl flex-wrap justify-center gap-3">
+      {tools.map((t) => <li class="rounded-md border border-gray-200 bg-white px-5 py-3 font-display font-bold text-ink">{t}</li>)}
+    </ul>
+  </Section>
+
+  <CtaBand title="Ready to find your first win?" text="Start with a free 20-minute discovery call. Or come to the next Memphis AI Meetup first." />
+</BaseLayout>

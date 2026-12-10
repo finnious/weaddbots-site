@@ -1,0 +1,13 @@
+---
+// Accessible FAQ list using native <details>. Answers may contain simple inline HTML (links).
+interface Props { items: { q: string; a: string }[] }
+const { items } = Astro.props;
+---
+<div class="border-t border-gray-200">
+  {items.map((it) => (
+    <details class="faq-item">
+      <summary>{it.q}</summary>
+      <div class="faq-body"><p set:html={it.a} /></div>
+    </details>
+  ))}
+</div>

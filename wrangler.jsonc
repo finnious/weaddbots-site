@@ -1,0 +1,21 @@
+{
+  // Test rebuild of weaddbots.com. NOT connected to the live Cloudflare Pages project.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "weaddbots-claude",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    // Only /api/* reaches the Worker. Everything else is served straight from ./dist,
+    // where _headers (X-Robots-Tag) and _redirects (301s) apply.
+    "run_worker_first": ["/api/*"]
+  },
+  // Default workers.dev preview URL stays on. No custom domain or route is set on purpose.
+  "workers_dev": true,
+  "observability": { "enabled": true }
+  // Secrets (set with `wrangler secret put`, never committed):
+  //   GHL_API_KEY, GHL_LOCATION_ID
+}

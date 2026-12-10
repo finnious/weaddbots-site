@@ -1,0 +1,57 @@
+---
+import Wordmark from './Wordmark.astro';
+import Button from './Button.astro';
+import { PRIMARY_CTA } from '../lib/site';
+
+// Proposed nav from brand guide section 6 (approved with the guide).
+const NAV = [
+  { href: '/events/memphis-ai-meetup', label: 'Events', match: '/events' },
+  { href: '/about', label: 'About', match: '/about' },
+  { href: '/newsletter', label: 'Newsletter', match: '/newsletter' },
+  { href: '/contact', label: 'Contact', match: '/contact' },
+];
+const path = Astro.url.pathname;
+const isActive = (m: string) => path === m || path.startsWith(m + '/') || path.startsWith(m + '.');
+---
+<header class="sticky top-0 z-40 border-b border-gray-200 bg-white/[0.97] backdrop-blur-sm">
+  <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
+    <Wordmark />
+    <nav aria-label="Main" class="hidden items-center gap-7 md:flex">
+      {NAV.map((n) => (
+        <a
+          href={n.href}
+          class:list={['text-[0.975rem] font-medium no-underline hover:text-teal-700 hover:no-underline', isActive(n.match) ? 'text-ink' : 'text-gray-600']}
+          aria-current={isActive(n.match) ? 'page' : undefined}
+        >{n.label}</a>
+      ))}
+      <Button href={PRIMARY_CTA.href} size="sm" data-cta="primary-header">{PRIMARY_CTA.short}</Button>
+    </nav>
+    <button
+      type="button"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md text-ink md:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open menu"
+      data-menu-toggle
+    >
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden border-t border-gray-200 bg-white px-4 pb-5 pt-4 md:hidden" data-menu>
+    <Button href={PRIMARY_CTA.href} class="w-full" data-cta="primary-mobile-menu">{PRIMARY_CTA.short}</Button>
+    <nav aria-label="Mobile" class="mt-3 flex flex-col">
+      {NAV.map((n) => (
+        <a href={n.href} class="border-b border-gray-100 py-3 text-lg font-medium text-gray-700 no-underline hover:text-teal-700">{n.label}</a>
+      ))}
+    </nav>
+  </div>
+</header>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  btn?.addEventListener('click', () => {
+    const open = menu?.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  });
+</script>

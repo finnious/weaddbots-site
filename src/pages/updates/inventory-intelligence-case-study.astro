@@ -1,0 +1,109 @@
+---
+import PostLayout from '../../layouts/PostLayout.astro';
+---
+<PostLayout
+  title="$270K in Inventory, Zero Daily Visibility"
+  metaTitle="$270K in Inventory, Zero Visibility | WeAddBots"
+  description="How we turned a 97-column raw data export into role-specific daily reports for a multi-location distributor. Built in one afternoon. Runs forever with zero maintenance."
+  slug="inventory-intelligence-case-study"
+  date="2026-05-05"
+  dateModified="2026-08-13"
+  subtitle="How we built automated daily intelligence for a multi-location distributor, in one afternoon"
+  imageAlt="Warehouse aisle with inventory shelving and subtle data visualization overlays"
+  ctaTitle="Your team shouldn't start the day blind"
+  ctaText="Find out where your operation is stuck hunting for data instead of acting on it."
+>
+  <p>A multi-location distributor running an old retail POS had <strong>$270K+ in high-value inventory</strong> spread across nearly 100 product categories. Their sales team, the people answering phones and closing deals, started every morning blind.</p>
+
+  <p>To answer a basic customer question ("Do you have this in stock?"), they'd log into their inventory system, search item by item, check quantities, verify nothing was committed to another order, then quote a price. Thirty seconds to a minute per inquiry. Multiplied across every customer, every call, every day.</p>
+
+  <p>The data existed. Their inventory management system refreshed a full export every morning before dawn: <strong>97 columns, 130+ rows</strong> of raw item and inventory data. But no human was going to open that file, filter it, format it, split it by category, and email it to the right people before the first customer called at 8 AM.</p>
+
+  <p>Nobody had time. So nobody did it. Every day, the team operated on memory instead of data.</p>
+
+  <h2>What We Built</h2>
+
+  <p>An automated pipeline that transforms a raw inventory export into <strong>role-specific, print-ready PDFs</strong> delivered to inboxes before the team arrives. Every single day, with zero human effort.</p>
+
+  <h3>The Daily Output (by 7:15 AM):</h3>
+
+  <p><strong>For the Sales Team:</strong></p>
+  <ul>
+    <li><strong>High-Value Inventory, Page 1:</strong> Premium categories (average item price over $1,000), sorted by what customers ask about most. Every item shows on-hand quantity, incoming orders, price, and below-minimum flags.</li>
+    <li><strong>High-Value Inventory, Page 2:</strong> Remaining categories: smaller items, accessories, supporting products.</li>
+    <li><strong>Used/One-Off Inventory:</strong> Separate PDF, only generated when relevant inventory exists. Unique items with no reorder logic. Just what's available today.</li>
+  </ul>
+
+  <p><strong>For the Purchasing Team:</strong></p>
+  <ul>
+    <li><strong>Action Items:</strong> Below-min alerts (using net quantity, which accounts for committed and backordered units), overstock flags, dead stock over 365 days, aging inventory warnings.</li>
+    <li><strong>Price Audit:</strong> Margin analysis on every item: current margin vs. cost, suggested prices at multiple margin tiers, vendor pricing floor flags.</li>
+  </ul>
+
+  <p><strong>For Everyone:</strong></p>
+  <ul>
+    <li><strong>Master Spreadsheet:</strong> 12 tabs refreshed daily, archived for 30 days, accessible for ad-hoc analysis.</li>
+  </ul>
+
+  <h2>By the Numbers</h2>
+
+  <table>
+    <tbody>
+      <tr><th scope="row">Daily inventory value monitored</th><td>$272,915+ (high-value categories alone)</td></tr>
+      <tr><th scope="row">Items tracked daily</th><td>130+ SKUs across multiple inventory classes</td></tr>
+      <tr><th scope="row">Product categories</th><td>~15 active subcategories</td></tr>
+      <tr><th scope="row">Raw data columns per export</th><td>97 (system uses 20; the rest is noise)</td></tr>
+      <tr><th scope="row">PDFs generated per run</th><td>Up to 5 (segmented by audience and purpose)</td></tr>
+      <tr><th scope="row">Audience segments served</th><td>3 (sales, purchasing/margin, operations)</td></tr>
+      <tr><th scope="row">Processing time</th><td>~8 seconds end-to-end</td></tr>
+      <tr><th scope="row">Human effort required</th><td>Zero. Runs on a timer, every day, including weekends.</td></tr>
+      <tr><th scope="row">Development time</th><td>One working session, concept to production in an afternoon</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What Changed</h2>
+
+  <h3>For Sales</h3>
+
+  <p><strong>Before:</strong> "Let me look that up&hellip; one moment&hellip; checking inventory&hellip;" (30 to 90 seconds per inquiry, repeated dozens of times daily)</p>
+
+  <p><strong>After:</strong> A one-page PDF is in their inbox before they arrive. Items sorted by what customers ask about most. Quantity, price, incoming orders, and flags are all visible at a glance. The customer gets an answer in seconds.</p>
+
+  <h3>For Purchasing</h3>
+
+  <p><strong>Before:</strong> Monthly or ad-hoc margin reviews. Problems discovered late. Reorder points missed until something ran out.</p>
+
+  <p><strong>After:</strong> A daily margin audit arrives with every item's current margin, suggested prices at target tiers, and vendor floor warnings. Below-minimum alerts surface before stockouts happen.</p>
+
+  <h3>The Compounding Effect</h3>
+
+  <p>This isn't a one-time report. It runs every morning. Inventory changes overnight: orders arrive, items sell, commitments shift. The report reflects reality as of 6 AM, and the team sees it by 7:15. Every day, the business operates on current intelligence instead of yesterday's memory.</p>
+
+  <h2>How It Was Built</h2>
+
+  <p>This wasn't a six-month IT project with a team of developers and a requirements document. It was built in a single working session. AI read the existing data infrastructure, understood the data model, wrote the transformation logic, generated the PDF layouts, and iterated on formatting in real time based on business feedback.</p>
+
+  <p>I provided the business logic and domain expertise. The AI handled the implementation at a speed no internal team could match. That's not because the team isn't capable. It's because they're running a business. They don't have an afternoon to burn building a reporting pipeline. I do.</p>
+
+  <p><strong>Total investment:</strong> One afternoon of collaborative work.<br /><strong>Ongoing cost:</strong> Essentially zero. The automation runs on existing infrastructure.</p>
+
+  <h2>The Bigger Picture</h2>
+
+  <p>This report was one piece of a larger engagement: reducing internal communication noise, restructuring how information flows between teams, and building role-specific intelligence that meets each person where they are. No one should have to dig for data in systems they shouldn't need to touch during their workday.</p>
+
+  <p>The same methodology applies across any operation: identify where people are spending time hunting for information, then build automated pipelines that deliver that information proactively, in the format they need, at the time they need it.</p>
+
+  <h2>Is Your Team Starting the Day Blind?</h2>
+
+  <p>Where are your people logging into systems, running searches, making phone calls, when the answer could be sitting in their inbox before they open the door?</p>
+
+  <p>That's the gap. And it's almost always smaller to close than people think.</p>
+
+  <aside slot="after" class="mx-auto mt-12 max-w-[44rem] border-t border-gray-200 pt-8">
+    <h2 class="text-lg md:text-xl">More from Updates</h2>
+    <ul class="mt-4 space-y-3 font-semibold">
+      <li><a href="/updates/meetup-origin-story">Zero Attendees at Meetup #1 &rarr;</a></li>
+      <li><a href="/updates/ai-nonprofit-grant-writing">AI Agents Wrote Nonprofit Grant Applications &rarr;</a></li>
+    </ul>
+  </aside>
+</PostLayout>
