@@ -1,0 +1,13 @@
+---
+import { bannerLabel, nextEvent } from '../lib/meetup.mjs';
+const next = nextEvent();
+---
+{next && (
+  <div id="next-meetup-banner" class="next-meetup-banner bg-navy text-white" data-next-date={next.date_iso} data-next-id={next.id}>
+    <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2.5 text-center text-sm sm:text-base">
+      <span class="font-heading font-bold text-amber">Next Memphis AI Meetup:</span>
+      <span data-next-banner-text>{bannerLabel(next)} RSVP free.</span>
+      <a href="/events/memphis-ai-meetup" class="font-semibold text-white underline decoration-white/70 underline-offset-2 hover:text-white">RSVP free</a>
+    </div>
+  </div>
+)}

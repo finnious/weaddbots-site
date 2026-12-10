@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { updatesNewestFirst } from '../../data/updates.mjs';
+const posts = updatesNewestFirst();
+---
+<Base
+  title="Updates and Meetup Stories | WeAddBots"
+  description="Stories from Memphis AI Meetups and from automation work with established businesses."
+  path="/updates"
+>
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <p class="section-label">Updates</p>
+    <h1 class="mt-2 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">Updates and meetup stories</h1>
+    <p class="mt-4 max-w-2xl text-lg text-gray-600">Real projects and real meetup conversations. The $270K inventory story and the $1,000 laptop story are here as they were told.</p>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {posts.map((post) => (
+        <a href={`/updates/${post.slug}`} class="overflow-hidden rounded-lg border border-gray-200 no-underline hover:border-teal-700">
+          <img src={post.image} alt="" width="640" height="360" class="h-48 w-full object-cover" />
+          <div class="p-5">
+            <p class="text-sm text-gray-500">{post.dateDisplay}</p>
+            <h2 class="mt-1 text-xl text-ink">{post.title}</h2>
+            <p class="mt-2 text-gray-600">{post.excerpt}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,212 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import {
+  eventSchema,
+  monthDay,
+  nextEvent,
+  nextLine,
+  splitTime,
+  upcomingEvents,
+  venueParts,
+} from '../../lib/meetup.mjs';
+
+const upcoming = upcomingEvents();
+const next = nextEvent();
+const line = next ? nextLine(next) : '';
+const place = next ? venueParts(next) : null;
+const time = next ? splitTime(next.time) : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    ...upcoming.map((event) => eventSchema(event)),
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.weaddbots.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Memphis AI Meetup', item: 'https://www.weaddbots.com/events/memphis-ai-meetup' },
+      ],
+    },
+  ],
+};
+
+const meetupFaqs = [
+  {
+    q: 'Is the Memphis AI Meetup really free?',
+    a: 'Yes, always. There is no admission fee and no upsell. Coffee and conversation, not a tech event.',
+  },
+  {
+    q: 'Who is the room for?',
+    a: 'Operators already using AI at work. It is not a 101. Bring what you used AI for this week.',
+  },
+  {
+    q: 'Do I need to RSVP?',
+    a: 'RSVP helps us plan the room and send the venue details. If you forget and still want to drop in, you are welcome.',
+  },
+  {
+    q: 'Where is the next one?',
+    a: next && place && time
+      ? `${next.day_of_week}. ${time.display}. ${place.line}.`
+      : 'The next date is posted on this page as soon as it is scheduled.',
+  },
+];
+---
+<Base
+  title="Memphis AI Meetup | Free Weekly Events | WeAddBots"
+  description="Free weekly in-person Memphis AI Meetup for operators already using AI. Coffee and conversation. No pitch, no slides, no selling."
+  path="/events/memphis-ai-meetup"
+  jsonLd={jsonLd}
+>
+  <section class="bg-gradient-to-b from-navy-50 to-white">
+    <div class="mx-auto max-w-3xl px-4 py-14">
+      <p class="section-label">Memphis AI Meetup</p>
+      <h1 class="mt-2 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">Weekly, in person, 30 minutes.</h1>
+      <p class="mt-4 text-lg">You bring what you used AI for this week. What worked. What did not. Where you got stuck. Where you figured something out.</p>
+      <p class="mt-3 text-gray-600">Free. Coffee and conversation, not a tech event. No pitch, no slides, no selling.</p>
+      {next && (
+        <p id="next-meetup-line" class="mt-6 rounded-lg border-2 border-teal bg-white px-4 py-3 font-semibold" data-next-date={next.date_iso}>
+          {line}
+        </p>
+      )}
+      <p class="mt-4"><a href="#rsvp">RSVP free, below.</a></p>
+    </div>
+  </section>
+
+  <section id="rsvp" class="mx-auto max-w-3xl px-4 py-10">
+    <h2 class="text-[1.5rem] md:text-[2rem]">Upcoming meetups</h2>
+    <p class="mt-2 text-gray-600">Select the date or dates you want. We'll send reminders and the venue details.</p>
+    <!-- meetup-upcoming-cards:start -->
+    <div id="meetup-upcoming-cards" class="mt-6 space-y-3">
+      {upcoming.map((event) => {
+        const when = monthDay(event);
+        const clock = splitTime(event.time);
+        const where = venueParts(event);
+        const isNext = next && event.id === next.id;
+        return (
+          <label class:list={['date-card', isNext && 'next-up']} data-event-id={event.id}>
+            <input
+              type="checkbox"
+              name="event_dates"
+              value={event.id}
+              data-date={event.date_iso}
+              data-area={event.area}
+              data-name={`Memphis AI Meetup, ${when.month} ${when.day}`}
+            />
+            <span class="min-w-0 flex-1">
+              <span class="block font-heading text-lg font-bold">{event.day_of_week}, {when.month} {when.day}, {event.area}</span>
+              <span class="mt-1 block text-gray-600">{clock.display}. {where.line}.</span>
+            </span>
+            {isNext && <span class="next-badge">Next Up</span>}
+          </label>
+        );
+      })}
+      {upcoming.length === 0 && <p>No upcoming dates are on the calendar yet. Check the box below and we'll tell you when the next one is set.</p>}
+    </div>
+    <!-- meetup-upcoming-cards:end -->
+
+    <label class="notify-checkbox mt-4 flex items-start gap-3 text-gray-600">
+      <input id="notify_future" type="checkbox" class="mt-1 h-5 w-5 accent-teal-700" />
+      <span>Can't make these dates? Get notified about future meetups.</span>
+    </label>
+
+    <div class="mt-10">
+      <h2 class="text-[1.5rem]">What to expect</h2>
+      <p class="mt-3">Each meetup runs about 30 minutes. No rigid agenda. No keynote. No slides. The conversation follows what the group brings.</p>
+      <p class="mt-3">People compare which tools were worth paying for, where a task got automated, and where AI fell short. If someone asks about WeAddBots, Scott answers and moves on. The meetup is the room, not a pitch.</p>
+    </div>
+
+    <div class="mt-10">
+      <h2 class="text-[1.5rem]">Who should come?</h2>
+      <p class="mt-3">The room is open to anyone using AI at work, not just owners.</p>
+      <p class="mt-3">This is for operators already using AI, not a 101.</p>
+      <p class="mt-3">Bring what you used AI for this week.</p>
+    </div>
+
+    <div class="mt-10 rounded-lg border border-gray-200 bg-gray-50 p-6">
+      <h2 class="text-xl">RSVP for the meetup</h2>
+      <p class="mt-2 text-sm text-gray-600">Select your dates above, then complete this form.</p>
+      <p id="rsvp-success" class="form-success mt-4" hidden>You're in. Check your email for venue details and a calendar invite.</p>
+      <form id="rsvp-form" class="mt-4 space-y-4" novalidate>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="field">
+            <label for="rsvp-first">First Name <span class="req">*</span></label>
+            <input id="rsvp-first" name="first_name" required autocomplete="given-name" />
+          </div>
+          <div class="field">
+            <label for="rsvp-last">Last Name</label>
+            <input id="rsvp-last" name="last_name" autocomplete="family-name" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="rsvp-email">Email <span class="req">*</span></label>
+          <input id="rsvp-email" name="email" type="email" required autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="rsvp-phone">Phone <span class="font-normal text-gray-600">(for reminders)</span></label>
+          <input id="rsvp-phone" name="phone" type="tel" autocomplete="tel" />
+        </div>
+        <div class="field">
+          <label for="ai_question">What's your biggest question about AI?</label>
+          <textarea id="ai_question" name="ai_question" rows="2" placeholder="Optional. Helps us tailor the conversation."></textarea>
+        </div>
+        <p class="font-semibold text-ink">Help us plan future meetups</p>
+        <div class="field">
+          <label for="preferred_area">Best area of town for meetups?</label>
+          <input id="preferred_area" name="preferred_area" type="text" placeholder="For example: Collierville, Midtown, Downtown" />
+        </div>
+        <div class="field">
+          <label for="preferred_time">Best time of day?</label>
+          <input id="preferred_time" name="preferred_time" type="text" placeholder="For example: morning, lunch, after work" />
+        </div>
+        <div class="field">
+          <label for="venue_suggestion">Any venue suggestions?</label>
+          <input id="venue_suggestion" name="venue_suggestion" type="text" placeholder="Optional" />
+        </div>
+        <p data-error class="form-error" hidden></p>
+        <button type="submit" class="btn btn-primary">RSVP for the meetup</button>
+        <p class="text-sm text-gray-600">No spam. Venue details and reminders only.</p>
+      </form>
+    </div>
+
+    {next && place && time && (
+      <dl class="mt-10 grid gap-4 sm:grid-cols-2">
+        <div class="rounded-lg border border-gray-200 p-4"><dt class="text-sm text-gray-600">Next</dt><dd class="font-semibold">{next.day_of_week}, {monthDay(next).month} {monthDay(next).day}</dd></div>
+        <div class="rounded-lg border border-gray-200 p-4"><dt class="text-sm text-gray-600">Time</dt><dd class="font-semibold">{time.display}</dd></div>
+        <div class="rounded-lg border border-gray-200 p-4"><dt class="text-sm text-gray-600">Where</dt><dd class="font-semibold">{place.line}</dd></div>
+        <div class="rounded-lg border border-gray-200 p-4"><dt class="text-sm text-gray-600">Cost</dt><dd class="font-semibold">Free, always</dd></div>
+        <div class="rounded-lg border border-gray-200 p-4"><dt class="text-sm text-gray-600">Host</dt><dd class="font-semibold">Scott Finney</dd></div>
+        <div class="rounded-lg border border-gray-200 p-4"><dt class="text-sm text-gray-600">Format</dt><dd class="font-semibold">Casual conversation</dd></div>
+      </dl>
+    )}
+  </section>
+
+  <section class="bg-gray-50">
+    <div class="mx-auto max-w-3xl px-4 py-14">
+      <h2 class="text-[1.5rem]">Common questions</h2>
+      <div class="mt-4 space-y-3">
+        {meetupFaqs.map((item) => (
+          <details class="rounded-lg border border-gray-200 bg-white p-4">
+            <summary class="cursor-pointer font-heading font-bold">{item.q}</summary>
+            <p class="mt-3 text-gray-600">{item.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-8">The meetup stays a peer group. If something from the conversation stuck, you can book a free 20-minute discovery call. No package walkthrough.</p>
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-br from-navy to-navy-600 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-[1.5rem] text-white md:text-[2rem]">Been to a meetup and want to talk?</h2>
+      <p class="mt-3 max-w-2xl">Discovery is the call. The meetup is the room. Peer group, not a 101, not a pitch.</p>
+      <div class="mt-6">
+        <CtaPair onDark={true} secondaryHref="#rsvp" secondaryLabel="RSVP for the meetup" />
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  import { bindRsvp } from '../../scripts/forms.js';
+  bindRsvp();
+</script>

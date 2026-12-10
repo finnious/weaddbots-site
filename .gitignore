@@ -11,4 +11,12 @@ Thumbs.db
 # Secrets
 .env
 .env.local
+.dev.vars
+
+# Build
+node_modules/
+dist/
+.astro/
+.wrangler/
+public/meetup-events.json
 

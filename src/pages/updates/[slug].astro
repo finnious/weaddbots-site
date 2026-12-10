@@ -1,0 +1,39 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaPair from '../../components/CtaPair.astro';
+import { updates } from '../../data/updates.mjs';
+
+export function getStaticPaths() {
+  return updates.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: post.title,
+  datePublished: post.date,
+  author: { '@type': 'Person', name: 'Scott Finney', url: 'https://www.weaddbots.com/about' },
+  image: `https://www.weaddbots.com${post.image}`,
+  publisher: { '@type': 'Organization', name: 'WeAddBots', url: 'https://www.weaddbots.com' },
+  description: post.excerpt,
+};
+---
+<Base title={`${post.title} | WeAddBots`} description={post.excerpt} path={`/updates/${post.slug}`} jsonLd={jsonLd}>
+  <article class="mx-auto max-w-3xl px-4 py-14">
+    <p class="section-label"><a href="/updates">Updates</a></p>
+    <h1 class="mt-3 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">{post.title}</h1>
+    <p class="mt-3 text-gray-600">By Scott Finney. {post.dateDisplay}</p>
+    <picture class="mt-6 block overflow-hidden rounded-lg">
+      <source srcset={post.image} type="image/webp" />
+      <img src={post.imageFallback} alt="" width="1200" height="675" class="w-full object-cover" />
+    </picture>
+    <p class="mt-2 text-sm text-gray-500">Image: generated with Grok.</p>
+    <div class="mt-8 space-y-4">
+      {post.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+    <div class="mt-10">
+      <CtaPair />
+    </div>
+  </article>
+</Base>

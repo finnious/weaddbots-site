@@ -1,0 +1,65 @@
+---
+import Wordmark from './Wordmark.astro';
+const links = [
+  { href: '/events/memphis-ai-meetup', label: 'Events' },
+  { href: '/about', label: 'About' },
+  { href: '/newsletter', label: 'Newsletter' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+---
+<header class="sticky top-0 z-40 border-b border-gray-200 bg-white/[0.97] backdrop-blur-sm">
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3">
+    <Wordmark />
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Primary">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          class:list={[
+            'font-medium text-gray-600 no-underline hover:text-teal-700',
+            path === link.href && 'text-teal-700',
+          ]}
+          aria-current={path === link.href ? 'page' : undefined}
+        >{link.label}</a>
+      ))}
+      <a href="/contact" class="btn btn-primary">Book 20 Minutes</a>
+    </nav>
+    <button
+      id="menu-btn"
+      class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-gray-300 text-ink md:hidden"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open menu"
+      type="button"
+    >
+      <span aria-hidden="true">☰</span>
+    </button>
+  </div>
+  <div id="mobile-menu" class="hidden flex-col gap-1 border-t border-gray-200 bg-white px-4 py-3 md:hidden" hidden>
+    <a href="/contact" class="btn btn-primary mb-2 w-full">Book 20 Minutes</a>
+    {links.map((link) => (
+      <a href={link.href} class="rounded-md px-2 py-3 font-medium text-gray-600 no-underline hover:text-teal-700">{link.label}</a>
+    ))}
+  </div>
+</header>
+<script>
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const open = menu?.hasAttribute('hidden');
+    if (!menu || !btn) return;
+    if (open) {
+      menu.removeAttribute('hidden');
+      menu.classList.remove('hidden');
+      menu.classList.add('flex');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.setAttribute('aria-label', 'Close menu');
+    } else {
+      menu.setAttribute('hidden', '');
+      menu.classList.add('hidden');
+      menu.classList.remove('flex');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.setAttribute('aria-label', 'Open menu');
+    }
+  });
+</script>

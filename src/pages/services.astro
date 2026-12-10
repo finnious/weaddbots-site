@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaPair from '../components/CtaPair.astro';
+
+const tools = [
+  ['Zapier', 'Workflow automation'],
+  ['Make', 'Advanced automation'],
+  ['Gumloop', 'AI workflows'],
+  ['GoHighLevel', 'CRM and lead management'],
+  ['Salesforce', 'Enterprise CRM'],
+  ['Google Workspace', 'Email, docs, sheets'],
+  ['Google Calendar', 'Scheduling'],
+  ['Canva', 'Design and content'],
+  ['Read.ai', 'Meeting notes'],
+  ['Webhooks', 'Real-time connections'],
+];
+---
+<Base
+  title="The Systems Layer | WeAddBots"
+  description="WeAddBots puts a systems layer on the tools Memphis businesses already pay for. The right information, at the right time, to the right person."
+  path="/services"
+>
+  <section class="bg-gradient-to-b from-teal-50 to-white">
+    <div class="mx-auto max-w-3xl px-4 py-14">
+      <p class="section-label">How the work shows up</p>
+      <h1 class="mt-2 text-[1.75rem] leading-[1.2] md:text-[2.25rem]">The systems layer, not a service menu.</h1>
+      <p class="mt-4 text-lg">The systems layer between the tools you already pay for and the people who keep your business running.</p>
+      <p class="mt-3 text-gray-600">The right information at the right time to the right person.</p>
+      <p class="mt-4">We look for the repetitive task, the slow handoff, or the missed follow-up that costs the most time. Then we build the simplest automation that fixes it, on tools you already use. A first working automation is typically live within a week or two.</p>
+      <div class="mt-8"><CtaPair /></div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-3xl space-y-10 px-4 py-12">
+    <article>
+      <h2 class="text-[1.5rem] md:text-[2rem]">Respond to the lead while it is still warm</h2>
+      <p class="mt-3">A lead-response workflow can engage an inquiry within 60 seconds, day and night.</p>
+      <p class="mt-3">It reads the message, sends a reply, asks qualifying questions, and routes the lead to the right person.</p>
+      <p class="mt-3">One example from the work: an equipment sales company gets 20+ online inquiries a week. Specs, financing, availability. Without a workflow, about 40% went unanswered in the first hour, especially after hours. With one, every inquiry got a reply in under 60 seconds, financing questions were flagged for sales, and availability checks pulled from current inventory.</p>
+    </article>
+    <article>
+      <h2 class="text-[1.5rem] md:text-[2rem]">Take the repeated task off the calendar</h2>
+      <p class="mt-3">Almost any task you do the same way more than twice a week can be automated. Data entry. Invoice follow-ups. Reports. Copy-paste between tools. Reminders.</p>
+      <p class="mt-3">Here's the thing. Most owners do not see the hours until someone maps them. One client spent 2.5 hours every week on an inventory process: pull, reformat, re-enter. The automation does it in 4 minutes.</p>
+      <p class="mt-3">That is not a moonshot. It is a practical automation on tools the business already had.</p>
+    </article>
+    <article>
+      <h2 class="text-[1.5rem] md:text-[2rem]">Connect the tools instead of replacing them</h2>
+      <p class="mt-3">Smart workflows connect the CRM, email, scheduling, accounting, and spreadsheets so information moves without a person retyping it.</p>
+      <p class="mt-3">A new lead hits the site and someone still pastes it into the CRM. An invoice is paid and the sheet waits until someone remembers. A meeting is booked and the prep notes show up at the last minute.</p>
+      <p class="mt-3">Each gap is a handoff. We add the layer. We do not start by replacing the stack.</p>
+    </article>
+  </section>
+
+  <section class="bg-navy-50">
+    <div class="mx-auto max-w-3xl px-4 py-14">
+      <h2 class="text-[1.5rem] md:text-[2rem]">How an engagement starts</h2>
+      <p class="mt-4">It starts with a free 20-minute discovery. We talk about the business, the tools you already pay for, and the friction that costs the most time. You leave with a clearer picture, even if you do not hire us.</p>
+      <p class="mt-3">Paid work is scoped privately after that conversation. It is usually a focused sprint, not a retainer. There is no public rate card and no public package ladder.</p>
+      <p class="mt-3">We build the automation, test it with real data, and walk the team through it. Most first automations are live within a week or two. Complex multi-step workflows typically take two to four weeks.</p>
+      <p class="mt-3">When the first one is running, we look at the next friction point. We keep going only when the results warrant it.</p>
+      <p class="mt-3">If it isn't a fit, we'll tell you.</p>
+      <p class="mt-6"><a href="/contact">Book a free 20-minute discovery</a></p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 py-14">
+    <h2 class="text-[1.5rem] md:text-[2rem]">Tools we build with</h2>
+    <p class="mt-3 max-w-3xl">No proprietary black box. These are the platforms already named on the site.</p>
+    <div class="mt-6 grid gap-3 sm:grid-cols-2 md:grid-cols-3">
+      {tools.map(([name, note]) => (
+        <div class="rounded-lg border border-gray-200 px-4 py-3">
+          <p class="font-heading font-bold">{name}</p>
+          <p class="text-sm text-gray-600">{note}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-gradient-to-br from-navy to-navy-600 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-14">
+      <h2 class="text-[1.5rem] text-white md:text-[2rem]">Find the first win</h2>
+      <p class="mt-3 max-w-2xl">Start with a free 20-minute discovery. Or join the next Memphis AI Meetup.</p>
+      <div class="mt-6"><CtaPair onDark={true} /></div>
+    </div>
+  </section>
+</Base>
