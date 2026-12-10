@@ -1,0 +1,20 @@
+---
+// The WeAddBots wordmark. This is the ONE place the logo is defined.
+// When Scott's real logo arrives, swap the markup below (for example an <img src="/img/logo.svg">)
+// and every header, footer and page that uses <Wordmark /> updates with it.
+interface Props {
+  href?: string | null;
+  tone?: 'light' | 'dark'; // light = on white backgrounds (ink), dark = on navy/ink (white)
+  class?: string;
+}
+const { href = '/', tone = 'light', class: className = '' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+<Tag
+  href={href ?? undefined}
+  class:list={['wordmark inline-flex items-center gap-2', tone === 'dark' && '!text-white', className]}
+  aria-label={href ? 'WeAddBots home' : undefined}
+>
+  {tone === 'dark' && <span aria-hidden="true" class="inline-block h-[1.1em] w-1 rounded-sm bg-teal"></span>}
+  <span>WeAddBots</span>
+</Tag>

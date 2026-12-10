@@ -1,0 +1,17 @@
+---
+interface Props {
+  title: string;
+  subtitle?: string;
+  label?: string;
+  align?: 'left' | 'center';
+}
+const { title, subtitle, label, align = 'left' } = Astro.props;
+---
+<section class="border-b border-gray-200 bg-gradient-to-b from-teal-50 to-white">
+  <div class:list={['mx-auto max-w-6xl px-4 py-14 sm:px-6 md:py-20', align === 'center' && 'text-center']}>
+    {label && <p class="section-label">{label}</p>}
+    <h1 class:list={['max-w-3xl', align === 'center' && 'mx-auto']}>{title}</h1>
+    {subtitle && <p class:list={['mt-4 max-w-2xl text-lg text-gray-600 md:text-xl', align === 'center' && 'mx-auto']} set:html={subtitle} />}
+    <slot />
+  </div>
+</section>

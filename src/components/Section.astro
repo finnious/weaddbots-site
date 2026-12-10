@@ -1,0 +1,14 @@
+---
+interface Props {
+  tone?: 'white' | 'gray' | 'teal' | 'navy-tint';
+  width?: 'narrow' | 'normal' | 'wide';
+  id?: string;
+  class?: string;
+}
+const { tone = 'white', width = 'normal', id, class: className = '' } = Astro.props;
+const bg = { white: 'bg-white', gray: 'bg-gray-50', teal: 'bg-teal-50', 'navy-tint': 'bg-navy-50' }[tone];
+const max = { narrow: 'max-w-3xl', normal: 'max-w-5xl', wide: 'max-w-6xl' }[width];
+---
+<section id={id} class:list={[bg, 'py-14 md:py-20', className]}>
+  <div class:list={['mx-auto px-4 sm:px-6', max]}><slot /></div>
+</section>

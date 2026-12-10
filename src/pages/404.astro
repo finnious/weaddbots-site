@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaPair from '../components/CtaPair.astro';
+const links = [
+  { href: '/events/memphis-ai-meetup', title: 'Memphis AI Meetup', body: 'Free weekly meetup for operators already using AI.' },
+  { href: '/services', title: 'Services', body: 'What we build and how we work.' },
+  { href: '/about', title: 'About', body: 'Meet the founder.' },
+];
+---
+<BaseLayout title="Page Not Found | WeAddBots" description="This page doesn't exist." path="/404" indexable={false}>
+  <section class="bg-gradient-to-b from-teal-50 to-white">
+    <div class="mx-auto max-w-3xl px-4 py-20 text-center sm:px-6">
+      <p class="section-label">404</p>
+      <h1>This page doesn't exist</h1>
+      <p class="mt-4 text-lg text-gray-700">Even good automations hit a dead end sometimes. Here's where you probably meant to go.</p>
+      <CtaPair align="center" class="mt-8" />
+    </div>
+  </section>
+  <section class="bg-gray-50 py-14">
+    <div class="mx-auto grid max-w-4xl gap-6 px-4 sm:px-6 md:grid-cols-3">
+      {links.map((l) => (
+        <a href={l.href} class="card text-center text-ink no-underline hover:border-teal hover:no-underline">
+          <h2 class="text-lg text-navy">{l.title}</h2>
+          <p class="mt-1 text-gray-600">{l.body}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

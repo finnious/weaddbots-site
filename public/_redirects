@@ -1,0 +1,35 @@
+# WeAddBots redirects (Cloudflare static assets format: from  to  status)
+
+# Old monthly event pages (kept from the live site)
+/events/memphis-ai-meetup-feb-2026   /events/memphis-ai-meetup  301
+/events/memphis-ai-meetup-feb-2026/  /events/memphis-ai-meetup  301
+/events/memphis-ai-meetup-jan-2026   /events/memphis-ai-meetup  301
+/events/memphis-ai-meetup-mar-2026   /events/memphis-ai-meetup  301
+/events/memphis-ai-meetup-apr-2026   /events/memphis-ai-meetup  301
+/memphis-ai-meetup-feb-2026          /events/memphis-ai-meetup  301
+
+# Merged: events index duplicated the meetup page
+/events          /events/memphis-ai-meetup  301
+/events/         /events/memphis-ai-meetup  301
+/events/index    /events/memphis-ai-meetup  301
+
+# Cut: area pages (every December room on file is Germantown)
+/locations       /events/memphis-ai-meetup  301
+/locations/      /events/memphis-ai-meetup  301
+/locations/*     /events/memphis-ai-meetup  301
+
+# Cut: stealth and dead offers
+/rebecca         /  301
+/workshops       /events/memphis-ai-meetup  301
+
+# Cut pending Scott's review (GHL tag support stays in /api/submit)
+/quiz            /contact  301
+/build-with-me   /about    301
+/org-chart       /about    301
+/clicky-test     /         301
+
+# Cut: SEO-shaped case studies (outside the WAB offer)
+/updates/content-audit-case-study        /updates/  301
+/updates/schema-audit-case-study         /updates/  301
+/updates/schema-pipeline-case-study      /updates/  301
+/updates/ai-website-overhaul-case-study  /updates/  301

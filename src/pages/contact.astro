@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import Faq from '../components/Faq.astro';
+import Button from '../components/Button.astro';
+import { breadcrumbs, faqPage } from '../lib/schema';
+import { DISCOVERY_CALENDAR_SRC, LINKEDIN_SCOTT } from '../lib/site';
+
+const steps = [
+  { title: 'You reach out', body: 'Tell us where work gets stuck, or skip the form and book 20 minutes below. The more specific you are, the more useful the call.' },
+  { title: 'We review your situation', body: 'Every submission gets a personal review. You get a reply with first observations and honest feedback on where AI could help.' },
+  { title: 'Free 20-minute discovery call', body: "That's the call. It's not a pitch deck. We look at the tools you already pay for and the people who run the business. If there's a fit, paid work is scoped privately after." },
+];
+
+const quick = [
+  { q: 'Cost to get started?', a: 'The 20-minute discovery call is free. Paid work is scoped privately after we understand the friction. It is usually a focused sprint, not a retainer.' },
+  { q: "Who's this for?", a: "Owners and operators with a named pain: repetitive tasks, missed follow-ups, slow replies. Your business already has steady activity. You feel like you're leaving time on the table." },
+  { q: 'Where do you serve?', a: "US-based businesses. We're based in Memphis, TN, and the <a href=\"/events/memphis-ai-meetup\">meetup</a> is in the Memphis area. The automation work itself can be done remotely." },
+  { q: 'Do I need to replace my tools?', a: 'No. We layer automations on top of what you already use. Google Workspace, your CRM and your email all stay.' },
+];
+
+const faqs = [
+  { q: 'What is the free 20-minute discovery call?', a: 'A free 20-minute conversation about your business, the tools you already pay for, and where work gets stuck. We look at whether a systems layer would get the right information to the right person at the right time. <a href="#book-a-call">Book it on this page</a>.' },
+  { q: 'What happens after I submit the form?', a: "Every submission gets a personal review. You'll get a reply with first observations. If you had a general question, you'll get a direct answer." },
+  { q: 'How much does it cost to work with WeAddBots?', a: 'The discovery call is free. Paid work is scoped privately after we understand the friction. It is usually a focused sprint, not a retainer.' },
+  { q: 'Do I need technical skills?', a: 'No. We handle the technical side. The automations work with the tools you already use, so your day gets simpler.' },
+  { q: 'Is WeAddBots only for Memphis businesses?', a: "The meetup is Memphis-focused. The automation work can be done remotely for US-based businesses. We're based in Memphis, TN." },
+];
+---
+<BaseLayout
+  title="Book a Free 20-Minute Discovery Call | WeAddBots"
+  description="Book a free 20-minute discovery call with Scott Finney. We look at the tools you already pay for and where work gets stuck. If it isn't a fit, we'll tell you."
+  path="/contact"
+  schema={[breadcrumbs([{ name: 'Contact', path: '/contact' }]), faqPage(faqs)]}
+>
+  <PageHero
+    label="Free 20-minute discovery"
+    title="Let's talk about your business"
+    subtitle="Twenty free minutes to see if there's a fit. No pitch. If it isn't a fit, we'll tell you."
+  >
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+      <Button href="#book-a-call" size="lg" data-cta="primary">Pick a time on the calendar</Button>
+      <Button href="#send-a-message" variant="secondary" size="lg">Send a message instead</Button>
+    </div>
+  </PageHero>
+
+  <!-- Calendar first: this is the site's primary action. -->
+  <Section width="wide" id="book-a-call">
+    <div class="grid gap-8">
+      <div>
+        <p class="section-label">Book directly</p>
+        <h2>Grab 20 free minutes</h2>
+        <div class="mt-4 max-w-3xl space-y-4 text-lg text-gray-700">
+          <p>Most owners know AI could help. They don't know where to start. Twenty minutes is built to answer that.</p>
+          <p>You tell us about your daily operations. We look at the tools you already pay for. Then we see whether a systems layer would get the right information to the right person at the right time.</p>
+          <p class="font-semibold text-ink">No jargon. No upsell. If it isn't a fit, we'll tell you that too.</p>
+        </div>
+      </div>
+      <div class="overflow-hidden rounded-md border border-gray-200 bg-white">
+        <iframe
+          src={DISCOVERY_CALENDAR_SRC}
+          style="border: 0"
+          width="100%"
+          height="700"
+          title="Book a free 20-minute discovery call"
+        ></iframe>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="gray" width="wide" id="send-a-message">
+    <div class="grid gap-12 lg:grid-cols-[1fr_26rem]">
+      <div>
+        <p class="section-label">How it works</p>
+        <h2>What happens after you reach out?</h2>
+        <ol class="mt-8 space-y-6">
+          {steps.map((s, i) => (
+            <li class="flex gap-4">
+              <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy font-display font-bold text-white">{i + 1}</span>
+              <div>
+                <h3 class="text-xl">{s.title}</h3>
+                <p class="mt-1 text-gray-700">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <h2 class="mt-14 text-2xl md:text-[1.75rem]">Quick answers</h2>
+        <div class="mt-6 grid gap-4 sm:grid-cols-2">
+          {quick.map((x) => (
+            <div class="card border-l-4 border-l-teal">
+              <h3 class="text-lg">{x.q}</h3>
+              <p class="mt-1 text-gray-700" set:html={x.a} />
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <div class="card border-2 border-teal p-6">
+          <h2 class="text-center text-2xl">Send a message</h2>
+          <p class="mt-1 text-center text-[0.95rem] text-gray-600">Tell us about your business. Or <a href="#book-a-call">book 20 minutes</a>.</p>
+          <div class="form-error mt-4" role="alert" id="contact-error"></div>
+          <div class="form-success mt-4" role="status" tabindex="-1" id="contact-success">
+            <strong>Message received.</strong> We'll review it and get back to you soon. Keep an eye on your inbox.
+          </div>
+          <form id="contact-form" class="mt-5 space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="c-first" class="field-label">First name <span class="req" aria-hidden="true">*</span></label>
+                <input id="c-first" class="field" type="text" name="first_name" required autocomplete="given-name" />
+              </div>
+              <div>
+                <label for="c-last" class="field-label">Last name</label>
+                <input id="c-last" class="field" type="text" name="last_name" autocomplete="family-name" />
+              </div>
+            </div>
+            <div>
+              <label for="c-email" class="field-label">Email <span class="req" aria-hidden="true">*</span></label>
+              <input id="c-email" class="field" type="email" name="email" required autocomplete="email" />
+            </div>
+            <div>
+              <label for="c-phone" class="field-label">Phone <span class="font-normal text-gray-600">(optional)</span></label>
+              <input id="c-phone" class="field" type="tel" name="phone" autocomplete="tel" />
+            </div>
+            <div>
+              <label for="c-company" class="field-label">Business name <span class="font-normal text-gray-600">(optional)</span></label>
+              <input id="c-company" class="field" type="text" name="company_name" autocomplete="organization" />
+            </div>
+            <div>
+              <label for="c-type" class="field-label">What can we help with?</label>
+              <!-- Option values are the GHL tags the live form sends. Do not change them. -->
+              <select id="c-type" class="field" name="inquiry_type">
+                <option value="Free AI Assessment">Free 20-Minute Discovery</option>
+                <option value="Discovery Call">Discovery Call</option>
+                <option value="General Question">General Question</option>
+                <option value="Meetup Info">Meetup Info</option>
+              </select>
+            </div>
+            <div>
+              <label for="c-msg" class="field-label">Tell us about your situation <span class="font-normal text-gray-600">(optional)</span></label>
+              <textarea id="c-msg" class="field" name="message" rows="4" placeholder="What eats up your time? What falls through the cracks? What would you automate first?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full" id="contact-btn">Send message</button>
+            <p class="text-center text-sm text-gray-600">No spam. No sales sequences. Just a real reply.</p>
+          </form>
+        </div>
+
+        <div class="card mt-6">
+          <h2 class="text-lg">Rather meet in person first?</h2>
+          <p class="mt-2 text-gray-700">Come to the next Memphis AI Meetup and meet Scott. It's free and casual.</p>
+          <Button href="/events/memphis-ai-meetup" variant="secondary" size="sm" class="mt-4 w-full">RSVP for the meetup</Button>
+        </div>
+        <div class="card mt-6">
+          <h2 class="text-lg">Connect</h2>
+          <p class="mt-2 text-gray-700"><a href={LINKEDIN_SCOTT} target="_blank" rel="noopener">Scott Finney on LinkedIn</a></p>
+          <p class="mt-1 text-gray-700">Serving US-based businesses from Memphis, TN.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section width="narrow">
+    <p class="section-label">FAQ</p>
+    <h2>Common questions</h2>
+    <div class="mt-8"><Faq items={faqs} /></div>
+  </Section>
+</BaseLayout>
+
+<script>
+  import { wireLeadForm, val, trackClicky, trackGA, type LeadPayload } from '../scripts/forms';
+  wireLeadForm({
+    form: document.getElementById('contact-form') as HTMLFormElement,
+    button: document.getElementById('contact-btn') as HTMLButtonElement,
+    success: document.getElementById('contact-success') as HTMLElement,
+    error: document.getElementById('contact-error') as HTMLElement,
+    busyLabel: 'Sending...',
+    missingMessage: 'Please fill in your first name and email.',
+    failMessage: 'Something went wrong. Please try again, or reach out on LinkedIn.',
+    build: (form) => {
+      const firstName = val(form, 'first_name');
+      const email = val(form, 'email');
+      if (!firstName || !email) return null;
+      const inquiryType = val(form, 'inquiry_type');
+      const payload: LeadPayload = {
+        first_name: firstName,
+        last_name: val(form, 'last_name'),
+        email,
+        phone: val(form, 'phone'),
+        source: 'WeAddBots Website - Contact',
+        tags: ['WAB-Website-Lead', 'WAB-Contact', inquiryType],
+        customFields: [
+          { id: 'eITRQJpf0jUlGI8aOm6o', field_value: inquiryType },
+          { id: 'Q8mqK6YWLAExkUX84K1R', field_value: window.location.href },
+        ],
+      };
+      const companyName = val(form, 'company_name');
+      if (companyName) payload.companyName = companyName;
+      const message = val(form, 'message');
+      if (message) payload.customFields.push({ id: 'KgJnGSZT2gnK4LvWbTnZ', field_value: message });
+      return payload;
+    },
+    onSuccess: () => {
+      trackClicky('Contact Form Submitted', '#contact/form-submit');
+      trackGA('generate_lead', { form_id: 'contact-form', lead_type: 'contact_form' });
+    },
+  });
+</script>

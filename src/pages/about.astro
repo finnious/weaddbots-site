@@ -1,0 +1,135 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import IconBadge from '../components/IconBadge.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Button from '../components/Button.astro';
+import { breadcrumbs } from '../lib/schema';
+import { LINKEDIN_SCOTT } from '../lib/site';
+
+const opportunity = [
+  { icon: 'users', title: 'The playing field is level', body: 'A five-person company can now respond to leads, follow up and report with the speed of a 50-person company. The resource gap that decided who could compete is closing.' },
+  { icon: 'wrench', title: 'Your tools already work', body: "You don't need new software or an IT department. AI plugs into the CRM, email and spreadsheets you already use. We make those tools smarter and close the gaps between them." },
+  { icon: 'chat', title: 'More humans, not fewer', body: 'The best use of AI frees people. It does not replace them. When AI takes the data entry and copy-paste work, your people get to build relationships and solve problems.' },
+] as const;
+
+const values = [
+  { icon: 'target', title: 'Progress over perfection', body: "Don't wait for the perfect AI strategy. Start with one automation that removes one friction point. Learn from it and build from there." },
+  { icon: 'users', title: 'Humans in the loop', body: 'AI is a tool, not a replacement. Good automations keep people where they matter most: decisions, relationships and creative work.' },
+  { icon: 'chat', title: 'In plain English', body: "If we can't explain an automation in one simple sentence, we haven't thought about it hard enough. No jargon. No buzzwords." },
+  { icon: 'gear', title: 'Your systems, enhanced', body: "We don't sell software. We don't lock you into platforms. If we disappear tomorrow, your automations keep running." },
+] as const;
+
+const credentials = [
+  'Weekly Memphis AI Meetup host',
+  '5-year AI Bot Summit attendee',
+  'Auburn University, Management Information Systems',
+  '10+ years software engineering',
+];
+
+const profileLinks = [
+  { href: LINKEDIN_SCOTT, label: 'LinkedIn' },
+  { href: 'https://github.com/finnious', label: 'GitHub' },
+  { href: 'https://www.imdb.com/name/nm16016079/', label: 'IMDb' },
+  { href: 'https://www.creatingvaluellc.com/about', label: 'Full bio' },
+];
+---
+<BaseLayout
+  title="About WeAddBots | Scott Finney, Memphis AI Automation"
+  description="WeAddBots is founded and run by Scott Finney, a Memphis software engineer and weekly Memphis AI Meetup host. Practical AI without ripping out what's already working."
+  path="/about"
+  schema={[breadcrumbs([{ name: 'About', path: '/about' }])]}
+>
+  <PageHero label="About" title="About WeAddBots" subtitle="Every business now has access to an unlimited team. What will you have it work on?" />
+
+  <Section width="wide">
+    <div class="grid gap-10 md:grid-cols-[14rem_1fr] md:gap-14">
+      <div>
+        <img src="/img/scott-finney.jpg" alt="Scott Finney, founder of WeAddBots" width="400" height="400" class="w-40 rounded-full md:w-56" loading="eager" />
+        <h2 class="mt-5 text-2xl">Scott Finney</h2>
+        <p class="text-gray-600">Founder, WeAddBots</p>
+        <ul class="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.95rem] font-semibold">
+          {profileLinks.map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="max-w-2xl space-y-4 text-lg text-gray-700">
+        <p class="text-xl text-ink">Here's what I keep thinking about. For the first time ever, the business you built is no longer limited by the resources you wished you had.</p>
+        <p>Every small business owner I've met has a version of the same story. "If I just had one more person to handle the follow-ups." "If I just had someone to keep the books straight." The answer was always the same: not yet, not at your size.</p>
+        <p>AI changed that. Not in a buzzword way. In a practical, right-now way. You can now give direction to skilled digital help that works around the clock. For a lot of tasks, it's as good as a person or better.</p>
+        <p>I spent 10+ years as a software engineer, building systems and solving problems with code. A few years ago, AI tools crossed a threshold that made me stop everything else. This isn't just another tech trend. The same capabilities big companies spend millions on are now within reach of a service company in Collierville or a retail shop in Bartlett.</p>
+        <p>That's why I started WeAddBots. I help Memphis businesses use this moment practically, without the hype, and without ripping out what's already working.</p>
+        <p class="rounded-md border-l-4 border-teal bg-teal-50 px-5 py-4 font-semibold text-ink">What would you do with an army of 10,000 of the smartest people you've ever known, working for you around the clock? What would you have them work on?</p>
+        <p>That's the question. It's a real one now.</p>
+        <div class="pt-2"><Button href="/contact">Book a free 20-minute discovery</Button></div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="gray" width="wide">
+    <p class="section-label">The opportunity</p>
+    <h2>This is a big deal</h2>
+    <p class="mt-3 max-w-2xl text-lg text-gray-600">AI is the first tool that adapts to the user. You no longer have to adapt to the tool.</p>
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      {opportunity.map((o) => (
+        <div class="card"><IconBadge name={o.icon} /><h3 class="mt-4 text-xl">{o.title}</h3><p class="mt-2 text-gray-700">{o.body}</p></div>
+      ))}
+    </div>
+  </Section>
+
+  <Section width="wide">
+    <div class="grid gap-10 lg:grid-cols-2 lg:items-start">
+      <div>
+        <p class="section-label">Community</p>
+        <h2>Memphis first</h2>
+        <p class="mt-3 text-lg text-gray-700">Memphis businesses deserve the same AI advantages big companies take for granted.</p>
+        <ul class="mt-6 flex flex-wrap gap-2">
+          {credentials.map((c) => <li class="rounded-full border border-navy-100 bg-navy-50 px-4 py-1.5 text-[0.95rem] font-semibold text-navy">{c}</li>)}
+        </ul>
+      </div>
+      <div class="grid gap-6">
+        <div class="card">
+          <IconBadge name="coffee" />
+          <h3 class="mt-4 text-xl">Weekly Memphis AI Meetup</h3>
+          <p class="mt-2 text-gray-700">Free, in person and pitch-free. Operators already using AI sit down and compare what worked this week. No slides. No selling.</p>
+          <p class="mt-3"><a href="/events/memphis-ai-meetup" class="font-semibold">See the next meetup</a></p>
+        </div>
+        <div class="card">
+          <IconBadge name="bulb" />
+          <h3 class="mt-4 text-xl">5-year AI Bot Summit attendee</h3>
+          <p class="mt-2 text-gray-700">Five years at one of the best gatherings on practical AI and automation. People there share what's working in real businesses right now. That shapes everything we build.</p>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="teal" width="narrow">
+    <div class="text-center">
+      <p class="section-label">Resources</p>
+      <h2>Free AI resources</h2>
+      <p class="mx-auto mt-3 max-w-xl text-lg text-gray-700">Handouts and guides from our meetups. Free for anyone to use.</p>
+      <div class="mt-6"><Button href="https://drive.google.com/drive/folders/14K8OucbZWxpGgyl51ocv-lCn7KFUkkmC?usp=sharing" variant="secondary" target="_blank" rel="noopener">Browse resources on Google Drive</Button></div>
+    </div>
+  </Section>
+
+  <Section tone="gray" width="wide">
+    <p class="section-label">Our approach</p>
+    <h2>What we believe</h2>
+    <div class="mt-10 grid gap-6 md:grid-cols-2">
+      {values.map((v) => (
+        <div class="flex gap-4"><IconBadge name={v.icon} /><div><h3 class="text-xl">{v.title}</h3><p class="mt-1 text-gray-700">{v.body}</p></div></div>
+      ))}
+    </div>
+  </Section>
+
+  <Section width="narrow">
+    <h2>How we work</h2>
+    <div class="mt-4 space-y-4 text-lg text-gray-700">
+      <p>Every engagement starts with a conversation. We learn your business, your tools and your team. Most of all, we learn the friction points that drive you crazy every day.</p>
+      <p>Then we map the simplest automation that solves the biggest problem first. We build it, test it and walk you through it. Then we ask: what's the next friction point?</p>
+      <p>No retainers unless results warrant it. Just practical wins that compound over time. See <a href="/services">how we work</a> for more.</p>
+    </div>
+  </Section>
+
+  <CtaBand title="Want to see what your unlimited team could do?" text="Book a free 20-minute discovery call with Scott. Or come to the next Memphis AI Meetup first." />
+</BaseLayout>

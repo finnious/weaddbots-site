@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE_URL } from '../../lib/site';
+import { ORG_ID, breadcrumbs } from '../../lib/schema';
+
+// Newest first. Titles and summaries match the live /updates/ hub.
+const posts = [
+  {
+    slug: 'dedicated-ai-agent-laptop',
+    title: 'Why I Bought a Dedicated Laptop Just for Running AI Agents',
+    summary:
+      'A $1,000 machine whose only job is running AI all day without me. The decision breakdown, the local LLM angle, and why more business owners are asking about running AI on their own hardware.',
+    date: '2026-06-11',
+  },
+  {
+    slug: 'inventory-intelligence-case-study',
+    title: '$270K in Inventory, Zero Daily Visibility',
+    summary:
+      'A multi-location distributor running an old retail POS started every day blind. We built automated daily intelligence: role-specific PDFs in their inbox by 7:15 AM. Built in one afternoon.',
+    date: '2026-05-05',
+  },
+  {
+    slug: 'meetup-origin-story',
+    title: 'Zero Attendees at Meetup #1',
+    summary: 'The very first Memphis AI Meetup had no attendees other than Scott. He showed up anyway. Here\'s what happened next.',
+    date: '2026-04-27',
+  },
+  {
+    slug: 'ai-blood-work-analysis',
+    title: 'An Attendee Used AI to Analyze Blood Work',
+    summary: 'One meetup attendee uploaded their lab results to ChatGPT and got a breakdown that changed how they think about AI.',
+    date: '2026-04-27',
+  },
+  {
+    slug: 'ai-nonprofit-grant-writing',
+    title: 'AI Agents Wrote Nonprofit Grant Applications',
+    summary:
+      "Multiple AI agents working together on grant applications for Memphis nonprofits. Here's how it worked and what it means for your business.",
+    date: '2026-04-27',
+  },
+  {
+    slug: 'ai-healthcare-insurance',
+    title: 'Navigating Healthcare Insurance with AI',
+    summary: 'A business owner used AI to finally understand their healthcare insurance plan. If AI can decode insurance, what else is it good for?',
+    date: '2026-04-27',
+  },
+];
+
+const fmt = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+
+const collection = {
+  '@type': 'CollectionPage',
+  '@id': `${SITE_URL}/updates/#collection`,
+  name: 'Updates & Meetup Recaps',
+  url: `${SITE_URL}/updates/`,
+  publisher: { '@id': ORG_ID },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: posts.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      url: `${SITE_URL}/updates/${p.slug}`,
+      name: p.title,
+    })),
+  },
+};
+---
+<BaseLayout
+  title="AI Automation Updates & Meetup Recaps | WeAddBots"
+  description="Real stories from Memphis AI Meetups and practical AI automation insights for business owners. What's working, what's not, and what to try next."
+  path="/updates/"
+  schema={[collection, breadcrumbs([{ name: 'Updates', path: '/updates/' }])]}
+>
+  <PageHero
+    title="Updates & Meetup Recaps"
+    subtitle="Real stories from Memphis AI Meetups and practical insights from the field. What business owners are actually doing with AI."
+  />
+
+  <Section width="wide">
+    <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {posts.map((p, i) => (
+        <li class="group relative flex flex-col overflow-hidden rounded-md border border-gray-200 bg-white transition-colors hover:border-teal">
+          <picture>
+            <source srcset={`/img/updates/${p.slug}.webp`} type="image/webp" />
+            <img
+              src={`/img/updates/${p.slug}.jpg`}
+              alt=""
+              width="1200"
+              height="675"
+              loading={i < 3 ? 'eager' : 'lazy'}
+              class="aspect-[16/9] h-auto w-full object-cover"
+            />
+          </picture>
+          <div class="flex flex-1 flex-col p-6">
+            <h2 class="text-xl md:text-[1.35rem]">
+              <a href={`/updates/${p.slug}`} class="text-ink no-underline after:absolute after:inset-0 group-hover:text-teal-700">
+                {p.title}
+              </a>
+            </h2>
+            <p class="mt-3 flex-1 text-gray-700">{p.summary}</p>
+            <p class="mt-4 text-sm text-gray-500"><time datetime={p.date}>{fmt(p.date)}</time></p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <CtaBand title="Want stories like these every week?" text="Join the Memphis AI Meetup. Free and in person." />
+</BaseLayout>

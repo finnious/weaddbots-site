@@ -1,0 +1,18 @@
+---
+// Primary (discovery call) then secondary (meetup RSVP), per brand guide section 6.
+import Button from './Button.astro';
+import { PRIMARY_CTA, SECONDARY_CTA } from '../lib/site';
+interface Props {
+  onDark?: boolean;
+  size?: 'md' | 'lg';
+  align?: 'start' | 'center';
+  primaryLabel?: string;
+  secondaryLabel?: string;
+  class?: string;
+}
+const { onDark = false, size = 'md', align = 'start', primaryLabel = PRIMARY_CTA.label, secondaryLabel = SECONDARY_CTA.label, class: className = '' } = Astro.props;
+---
+<div class:list={['flex flex-col gap-3 sm:flex-row sm:flex-wrap', align === 'center' && 'sm:justify-center', className]}>
+  <Button href={PRIMARY_CTA.href} variant="primary" size={size} data-cta="primary">{primaryLabel}</Button>
+  <Button href={SECONDARY_CTA.href} variant={onDark ? 'on-dark' : 'secondary'} size={size} data-cta="secondary">{secondaryLabel}</Button>
+</div>
