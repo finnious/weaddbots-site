@@ -45,7 +45,6 @@
 </div>
 
 <script>
-var SITE_ID = 101500449;
 var logEl = document.getElementById('log');
 
 function ts() {
@@ -61,27 +60,20 @@ function log(msg, cls) {
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-// Load Clicky with init pattern (same as production pages)
-(function() {
-  log('Loading Clicky script from //static.getclicky.com/js ...', 'info');
-  var cs = document.createElement('script');
-  cs.async = true;
-  cs.src = '//static.getclicky.com/js';
-  cs.onload = function() {
+// The canonical async snippet sits just before </body>. Wait until it defines clicky.
+log('Waiting for Clicky to load...', 'info');
+(function waitForClicky(tries) {
+  if (typeof clicky !== 'undefined') {
     log('Clicky script loaded.', 'info');
-    try {
-      clicky.init(SITE_ID);
-      log('clicky.init(' + SITE_ID + ') called.', 'success');
-    } catch(e) {
-      log('clicky.init() FAILED: ' + e.message, 'error');
-    }
     checkStatus();
-  };
-  cs.onerror = function() {
+    return;
+  }
+  if (tries >= 50) {
     log('FAILED to load Clicky script. Check ad-blocker or network.', 'error');
-  };
-  document.body.appendChild(cs);
-})();
+    return;
+  }
+  setTimeout(function () { waitForClicky(tries + 1); }, 100);
+})(0);
 
 function checkStatus() {
   log('typeof clicky = ' + typeof clicky, typeof clicky === 'object' ? 'info' : 'error');
@@ -130,6 +122,6 @@ function fireBoth() {
   fireEvent();
 }
 </script>
-
+<script async data-id="101500449" src="//static.getclicky.com/js"></script>
 </body>
 </html>
