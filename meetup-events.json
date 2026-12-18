@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-18",
   "events": [
     {
       "id": "WAB-2026-03-25-Germantown",
@@ -392,6 +392,50 @@
       "date_iso": "2026-12-29",
       "day_of_week": "Tuesday",
       "date_display": "December 29, 2026",
+      "time": "9:15 – 9:45 AM",
+      "area": "Germantown",
+      "venue_private": "Congregation Coffee, 3060 Forest Hill Irene Rd, Germantown, TN 38138",
+      "venue_public": true
+    },
+    {
+      "id": "WAB-2027-01-07-Germantown",
+      "status": "confirmed",
+      "date_iso": "2027-01-07",
+      "day_of_week": "Thursday",
+      "date_display": "January 7, 2027",
+      "time": "9:15 – 9:45 AM",
+      "area": "Germantown",
+      "venue_private": "Congregation Coffee, 3060 Forest Hill Irene Rd, Germantown, TN 38138",
+      "venue_public": true
+    },
+    {
+      "id": "WAB-2027-01-14-Germantown",
+      "status": "confirmed",
+      "date_iso": "2027-01-14",
+      "day_of_week": "Thursday",
+      "date_display": "January 14, 2027",
+      "time": "9:15 – 9:45 AM",
+      "area": "Germantown",
+      "venue_private": "Congregation Coffee, 3060 Forest Hill Irene Rd, Germantown, TN 38138",
+      "venue_public": true
+    },
+    {
+      "id": "WAB-2027-01-19-Germantown",
+      "status": "confirmed",
+      "date_iso": "2027-01-19",
+      "day_of_week": "Tuesday",
+      "date_display": "January 19, 2027",
+      "time": "9:15 – 9:45 AM",
+      "area": "Germantown",
+      "venue_private": "Congregation Coffee, 3060 Forest Hill Irene Rd, Germantown, TN 38138",
+      "venue_public": true
+    },
+    {
+      "id": "WAB-2027-01-28-Germantown",
+      "status": "confirmed",
+      "date_iso": "2027-01-28",
+      "day_of_week": "Thursday",
+      "date_display": "January 28, 2027",
       "time": "9:15 – 9:45 AM",
       "area": "Germantown",
       "venue_private": "Congregation Coffee, 3060 Forest Hill Irene Rd, Germantown, TN 38138",
